@@ -16,3 +16,6 @@ mockups/
 quiver-output/
 scripts/shot-slides.mjs
 showcase.mp4
+
+.agents
+.claude
