@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AWS Event-Driven Serverless Architecture — OJT Evaluation Deck</title>
+    <title>DataPulse — AWS Data Reliability Monitoring Platform</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
     <div class="presentation">
-        <!-- SLIDE 1: COVER -->
+
+        <!-- SLIDE 1: TITLE COVER -->
         <div class="slide slide-1 bg-pattern-cream active" data-theme="light">
             <div class="cover-wrapper">
                 <div class="top-section">
@@ -21,372 +22,679 @@
                                       fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" opacity="0.18"/>
                         </svg>
                     </div>
-                    <div class="brand-mark">OJT EVALUATION &amp; CAPSTONE PRESENTATION</div>
+                    <div class="brand-mark">DATAPULSE — DATA RELIABILITY PLATFORM</div>
                 </div>
                 <div class="bottom-section">
                     <div>
-                        <div class="main-title">EVENT-DRIVEN<br>SERVERLESS<br>ON AWS</div>
+                        <div class="main-title">DATAPULSE<br>AWS DATA RELIABILITY<br>MONITORING PLATFORM</div>
                         <div class="title-rule"></div>
                     </div>
                     <div class="meta-row">
                         <div class="meta-left">
-                            <div class="meta-label">Presenter &amp; Evaluation Context</div>
-                            <div class="meta-value">OJT CANDIDATE • WEEKLY REVIEW</div>
+                            <div class="meta-label">Presenter &amp; Project Purpose</div>
+                            <div class="meta-value">OJT CANDIDATE • CAPSTONE PRESENTATION</div>
                         </div>
                         <div class="meta-right">
-                            <div class="meta-label">Architecture Stack</div>
-                            <div class="meta-date">EVENTBRIDGE • SQS • LAMBDA • STEP FUNC • DYNAMODB</div>
+                            <div class="meta-label">Observed Tech Stack</div>
+                            <div class="meta-date">GLUE • S3 • LAMBDA • STEP FUNC • DYNAMODB • EVENTBRIDGE</div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 2: THE ARCHITECTURAL PROBLEM -->
+        <!-- SLIDE 2: OJT / LEARNING CONTEXT -->
         <div class="slide slide-2 bg-pattern-cream" data-theme="light">
             <div class="slide-layout">
                 <div>
-                    <div class="section-label">01 / The Architectural Challenge</div>
-                    <div class="slide-title-bebas">WHY EVENT-DRIVEN ARCHITECTURE?</div>
+                    <div class="section-label">01 / Context</div>
+                    <div class="slide-title-bebas">OJT &amp; LEARNING CONTEXT</div>
                 </div>
                 <div class="comparison-grid">
                     <div class="comp-card">
-                        <div class="pill-tag" style="background: rgba(229,62,62,0.12); border-color: rgba(229,62,62,0.25); color: #C53030;">Traditional Monolith</div>
-                        <h3>Tight Coupling &amp; Fragility</h3>
+                        <div class="pill-tag">Placement Context</div>
+                        <h3>Exploration &amp; Competency</h3>
                         <ul class="comp-list">
-                            <li>Direct synchronous calls create cascade failures across downstream services.</li>
-                            <li>Traffic spikes directly overload processing databases and compute nodes.</li>
-                            <li>High latency: User request blocks until every downstream step completes.</li>
+                            <li>Explored core AWS cloud services, data engineering pipelines, and serverless concepts.</li>
+                            <li>Gained hands-on exposure to event-driven processing and distributed observability.</li>
+                            <li>Applied Agile &amp; Scrum methodologies for structured project planning.</li>
                         </ul>
                     </div>
                     <div class="comp-card highlight">
-                        <div class="pill-tag">Event-Driven Architecture</div>
-                        <h3>Decoupled Resilience</h3>
+                        <div class="pill-tag">Project Proposal</div>
+                        <h3>Transition to DataPulse</h3>
                         <ul class="comp-list">
-                            <li>Producers emit events without managing or blocking on downstream consumers.</li>
-                            <li>Asynchronous message buffering absorbs massive load bursts without loss.</li>
-                            <li>Independent scaling &amp; failure isolation: One component down doesn't crash the system.</li>
+                            <li>Moved from individual service exploration to proposing a unified, production-minded product.</li>
+                            <li>Designed DataPulse to solve real-world pipeline data reliability &amp; incident correlation challenges.</li>
+                            <li>Demonstrates broad AWS and Data Engineering mastery in a single end-to-end architecture.</li>
                         </ul>
                     </div>
                 </div>
                 <div style="font-size: clamp(11px, 0.95vw, 13px); color: var(--gray); font-weight: 500; display: flex; align-items: center; gap: 8px;">
-                    <span class="pill-tag">★ Core Goal</span> Transform synchronous dependencies into asynchronous, fault-tolerant business events.
+                    <span class="pill-tag">★ Main Narrative</span> I identified a data-reliability problem and proposed an AWS-native system to solve it.
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 3: END-TO-END 5-LAYER ARCHITECTURE -->
+        <!-- SLIDE 3: TECHNICAL LEARNING JOURNEY -->
         <div class="slide slide-3 bg-pattern-dark" data-theme="dark">
             <div class="slide-layout">
                 <div>
-                    <div class="section-label">02 / System Overview</div>
-                    <div class="slide-title-bebas light">ONE EVENT • FIVE AWS SERVICES • ZERO SINGLE POINTS OF FAILURE</div>
+                    <div class="section-label">02 / Technical Knowledge</div>
+                    <div class="slide-title-bebas light">TECHNICAL KNOWLEDGE APPLIED IN DATAPULSE</div>
+                </div>
+                <div class="grid-4col">
+                    <div class="feature-box" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: rgba(255,255,255,0.12);">
+                        <div class="box-icon">⚡</div>
+                        <h4 style="color: var(--cream);">Event-Driven Arch</h4>
+                        <p style="color: var(--light-gray);">Processing relevant operational events dynamically across AWS services.</p>
+                    </div>
+                    <div class="feature-box" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: rgba(255,255,255,0.12);">
+                        <div class="box-icon">☁️</div>
+                        <h4 style="color: var(--cream);">Serverless Compute</h4>
+                        <p style="color: var(--light-gray);">Lightweight, auto-scaling event processing without server overhead.</p>
+                    </div>
+                    <div class="feature-box" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: rgba(255,255,255,0.12);">
+                        <div class="box-icon">📥</div>
+                        <h4 style="color: var(--cream);">Message Decoupling</h4>
+                        <p style="color: var(--light-gray);">Buffering asynchronous telemetry workloads safely with Amazon SQS.</p>
+                    </div>
+                    <div class="feature-box" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: rgba(255,255,255,0.12);">
+                        <div class="box-icon">⚙️</div>
+                        <h4 style="color: var(--cream);">Orchestration</h4>
+                        <p style="color: var(--light-gray);">Multi-step stateful diagnosis &amp; recovery workflows via Step Functions.</p>
+                    </div>
+                    <div class="feature-box" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: rgba(255,255,255,0.12);">
+                        <div class="box-icon">🔄</div>
+                        <h4 style="color: var(--cream);">Data Normalization</h4>
+                        <p style="color: var(--light-gray);">Converting heterogeneous logs and metrics into common reliability models.</p>
+                    </div>
+                    <div class="feature-box" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: rgba(255,255,255,0.12);">
+                        <div class="box-icon">📊</div>
+                        <h4 style="color: var(--cream);">Observability</h4>
+                        <p style="color: var(--light-gray);">Correlating metrics, logs, events, and execution history into actionable insights.</p>
+                    </div>
+                    <div class="feature-box" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: rgba(255,255,255,0.12);">
+                        <div class="box-icon">🔒</div>
+                        <h4 style="color: var(--cream);">Least-Privilege IAM</h4>
+                        <p style="color: var(--light-gray);">Secure read-only AWS integration avoiding long-lived static credentials.</p>
+                    </div>
+                    <div class="feature-box" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: rgba(255,255,255,0.12);">
+                        <div class="box-icon">🔄</div>
+                        <h4 style="color: var(--cream);">Agile / Scrum</h4>
+                        <p style="color: var(--light-gray);">Iterative 8-week delivery plan with working product increments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: AGILE & SCRUM FRAMEWORK -->
+        <div class="slide slide-4 bg-pattern-cream" data-theme="light">
+            <div class="slide-layout">
+                <div>
+                    <div class="section-label">03 / Methodology</div>
+                    <div class="slide-title-bebas">AGILE &amp; SCRUM FRAMEWORK</div>
+                </div>
+                <div class="workflow-diagram">
+                    <div class="state-step">
+                        <div class="state-bubble">1</div>
+                        <div class="state-label">Product Backlog</div>
+                    </div>
+                    <div class="wf-arrow">➔</div>
+                    <div class="state-step">
+                        <div class="state-bubble">2</div>
+                        <div class="state-label">Sprint Planning</div>
+                    </div>
+                    <div class="wf-arrow">➔</div>
+                    <div class="state-step">
+                        <div class="state-bubble">3</div>
+                        <div class="state-label">Sprint (Build)</div>
+                    </div>
+                    <div class="wf-arrow">➔</div>
+                    <div class="state-step">
+                        <div class="state-bubble">4</div>
+                        <div class="state-label">Working Increment</div>
+                    </div>
+                </div>
+                <div class="grid-3col">
+                    <div class="feature-box">
+                        <div class="box-icon">🎯</div>
+                        <h4>Product Owner</h4>
+                        <p>Maximizes product value, owns requirements, and prioritizes the Product Backlog.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="box-icon">🛡️</div>
+                        <h4>Scrum Master</h4>
+                        <p>Fosters effective Scrum practices, removes blockers, and drives continuous improvement.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="box-icon">💻</div>
+                        <h4>Developers</h4>
+                        <p>Builds the usable product increment and executes technical sprint deliverables.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: SCRUM TO PROJECT DELIVERY -->
+        <div class="slide slide-5 bg-pattern-cream" data-theme="light">
+            <div class="slide-layout">
+                <div>
+                    <div class="section-label">04 / Execution</div>
+                    <div class="slide-title-bebas">CONNECTING SCRUM TO DATAPULSE DELIVERY</div>
+                </div>
+                <div class="grid-3col">
+                    <div class="info-card">
+                        <h4>User Story to Architecture</h4>
+                        <p>Every backlog story translates directly into technical requirements and validated AWS architectural decisions.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Iterative Increments</h4>
+                        <p>Each sprint delivers a functional layer: Connect ➔ Monitor ➔ Detect ➔ Diagnose ➔ Recommend ➔ Dashboard.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Continuous Feedback</h4>
+                        <p>Sprint reviews validate architectural hypotheses against real data pipeline failure scenarios.</p>
+                    </div>
+                </div>
+                <div style="padding: clamp(14px, 2vh, 20px) clamp(18px, 2vw, 24px); background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); border-left: 5px solid var(--coral); border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.03);">
+                    <strong style="color: var(--black); font-size: clamp(12px, 1vw, 14px);">Core Agile Principle:</strong> Scrum defines how the team iteratively delivers DataPulse; the AWS architecture defines how the product works technically.
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: THE PROBLEM -->
+        <div class="slide slide-6 bg-pattern-cream" data-theme="light">
+            <div class="slide-layout">
+                <div>
+                    <div class="section-label">05 / Problem Statement</div>
+                    <div class="slide-title-bebas">THE DISTRIBUTED OBSERVABILITY CHALLENGE</div>
+                </div>
+                <div class="two-col-layout">
+                    <div class="card-stack">
+                        <div class="info-card">
+                            <h4>Fragmented AWS Signals</h4>
+                            <p>AWS data pipelines span multiple services (Glue, S3, Lambda, Step Functions, CloudWatch). Operational signals exist across siloed tools.</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>Investigation Overhead</h4>
+                            <p>Engineers waste time manually piecing together logs, events, and metrics from different console pages during an outage.</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>The Root Cause Gap</h4>
+                            <p>Service metrics show <em>that</em> a job failed, but fail to explain <em>why</em> it failed (e.g., late upstream S3 file arrival).</p>
+                        </div>
+                    </div>
+                    <div class="comp-card highlight" style="margin-top: 0;">
+                        <div class="pill-tag">6 Key Questions Engineer Must Answer</div>
+                        <h3 style="margin-bottom: 8px;">What DataPulse Clarifies</h3>
+                        <ul class="comp-list">
+                            <li style="font-size: 12.5px;">1. What happened to the pipeline?</li>
+                            <li style="font-size: 12.5px;">2. Which pipeline or data asset is affected?</li>
+                            <li style="font-size: 12.5px;">3. How serious is the SLA impact?</li>
+                            <li style="font-size: 12.5px;">4. What operational signals are related?</li>
+                            <li style="font-size: 12.5px;">5. What is the probable root cause?</li>
+                            <li style="font-size: 12.5px;">6. What should the engineer investigate next?</li>
+                        </ul>
+                    </div>
+                </div>
+                <div style="font-size: clamp(11px, 0.95vw, 13px); color: var(--gray); font-weight: 500; display: flex; align-items: center; gap: 8px;">
+                    <span class="pill-tag">★ Correct Positioning</span> AWS provides powerful service observability. DataPulse unifies distributed signals into a data-reliability view.
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: INTRODUCING DATAPULSE -->
+        <div class="slide slide-7 bg-pattern-dark" data-theme="dark">
+            <div class="slide-layout">
+                <div>
+                    <div class="section-label">06 / Product Overview</div>
+                    <div class="slide-title-bebas light">DATAPULSE: UNIFIED RELIABILITY LAYER</div>
                 </div>
                 <div class="architecture-flow">
                     <div class="arch-node">
                         <div>
                             <div class="step-num">01</div>
-                            <div class="svc-name">EventBridge</div>
-                            <div class="svc-role">Routing</div>
+                            <div class="svc-name">Connect</div>
+                            <div class="svc-role">IAM Role</div>
                         </div>
-                        <div class="svc-desc">Central event bus matching patterns and routing events dynamically.</div>
+                        <div class="svc-desc">Read-only, least-privilege IAM integration without static keys.</div>
                     </div>
                     <div class="arch-node">
                         <div>
                             <div class="step-num">02</div>
-                            <div class="svc-name">Amazon SQS</div>
-                            <div class="svc-role">Reliability</div>
+                            <div class="svc-name">Monitor</div>
+                            <div class="svc-role">Telemetry</div>
                         </div>
-                        <div class="svc-desc">Buffers incoming messages and ensures resilient delivery with retries.</div>
+                        <div class="svc-desc">Collects pipeline, freshness, and execution health signals.</div>
                     </div>
                     <div class="arch-node">
                         <div>
                             <div class="step-num">03</div>
-                            <div class="svc-name">AWS Lambda</div>
-                            <div class="svc-role">Processing</div>
+                            <div class="svc-name">Detect</div>
+                            <div class="svc-role">Rules</div>
                         </div>
-                        <div class="svc-desc">Serverless auto-scaling compute executing business logic on demand.</div>
+                        <div class="svc-desc">Flags failures, delays, SLA breaches, and data quality issues.</div>
                     </div>
                     <div class="arch-node">
                         <div>
                             <div class="step-num">04</div>
-                            <div class="svc-name">Step Functions</div>
-                            <div class="svc-role">Orchestration</div>
+                            <div class="svc-name">Diagnose</div>
+                            <div class="svc-role">Correlation</div>
                         </div>
-                        <div class="svc-desc">Manages multi-step workflow states, retries, and error handling.</div>
+                        <div class="svc-desc">Correlates metrics, logs, and events to pinpoint root causes.</div>
                     </div>
                     <div class="arch-node">
                         <div>
                             <div class="step-num">05</div>
-                            <div class="svc-name">DynamoDB</div>
-                            <div class="svc-role">Persistence</div>
+                            <div class="svc-name">Recommend</div>
+                            <div class="svc-role">Actions</div>
                         </div>
-                        <div class="svc-desc">Stores final application state with single-digit millisecond performance.</div>
+                        <div class="svc-desc">Provides evidence-based next steps for investigation/remediation.</div>
                     </div>
                 </div>
-                <div style="font-size: clamp(11px, 0.95vw, 13px); color: var(--light-gray); display: flex; align-items: center; gap: 8px;">
-                    <span class="pill-tag dark-bg">💡 Design Rule</span> Each AWS service appears only when the previous component encounters an architectural boundary it cannot solve.
+                <div class="thankyou-banner" style="padding: 24px 32px; background: linear-gradient(135deg, #FF5A5A 0%, #D43838 100%);">
+                    <div>
+                        <h3 style="font-size: 28px;">MAIN VALUE PROPOSITION</h3>
+                        <p style="font-size: 13px; max-width: 900px;">DataPulse transforms distributed AWS observability signals into a single, actionable view of data reliability — helping Data Engineers understand not only what failed, but why it likely failed and what to investigate next.</p>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 4: EVENTBRIDGE -->
-        <div class="slide slide-4 bg-pattern-cream" data-theme="light">
+        <!-- SLIDE 8: WHAT DATAPULSE MONITORS -->
+        <div class="slide slide-8 bg-pattern-cream" data-theme="light">
             <div class="slide-layout">
                 <div>
-                    <div class="section-label">03 / Event Routing</div>
-                    <div class="slide-title-bebas">AMAZON EVENTBRIDGE: DECOUPLING PRODUCERS &amp; CONSUMERS</div>
+                    <div class="section-label">07 / Scope &amp; Capabilities</div>
+                    <div class="slide-title-bebas">MONITORED CAPABILITIES &amp; AWS SOURCES</div>
                 </div>
                 <div class="two-col-layout">
-                    <div class="card-stack">
-                        <div class="info-card">
-                            <h4>Event Bus &amp; Pattern Matching</h4>
-                            <p>EventBridge evaluates incoming JSON event payloads against declarative routing rules, removing all hardcoded target knowledge from producers.</p>
-                        </div>
-                        <div class="info-card">
-                            <h4>Fan-Out Architecture</h4>
-                            <p>A single business event (e.g. <code>OrderCreated</code>) can automatically trigger multiple independent targets (SQS, Lambda, Step Functions) in parallel.</p>
-                        </div>
-                        <div class="info-card">
-                            <h4>Asynchronous Fire-and-Forget</h4>
-                            <p>The publisher posts the event and immediately resumes execution, minimizing client latency and decoupling system evolution.</p>
-                        </div>
+                    <div class="comp-card">
+                        <div class="pill-tag">6 Monitored Dimensions</div>
+                        <h3>Data Reliability Coverage</h3>
+                        <ul class="comp-list">
+                            <li><strong>Pipeline Health:</strong> Execution success/failure tracking</li>
+                            <li><strong>Data Freshness:</strong> Delivery delays &amp; arrival timing</li>
+                            <li><strong>Data Quality:</strong> Validity, completeness &amp; schema rules</li>
+                            <li><strong>Execution Performance:</strong> Abnormal runtime spikes</li>
+                            <li><strong>SLA Compliance:</strong> Critical deadline monitoring</li>
+                            <li><strong>Operational Incidents:</strong> Incident lifecycle tracking</li>
+                        </ul>
                     </div>
-                    <div class="code-window">
-                        <div class="code-window-header">
-                            <div class="dot-control dot-red"></div>
-                            <div class="dot-control dot-yellow"></div>
-                            <div class="dot-control dot-green"></div>
-                            <div class="code-window-title">event-payload.json</div>
-                        </div>
-                        <pre class="code-snippet"><code>{
-  <span class="key">"version"</span>: <span class="val">"0"</span>,
-  <span class="key">"source"</span>: <span class="val">"e-commerce.orders"</span>,
-  <span class="key">"detail-type"</span>: <span class="val">"OrderCreated"</span>,
-  <span class="key">"detail"</span>: {
-    <span class="key">"orderId"</span>: <span class="val">"ORD-99482"</span>,
-    <span class="key">"amount"</span>: <span class="num">249.50</span>,
-    <span class="key">"status"</span>: <span class="val">"PENDING"</span>
-  }
-}</code></pre>
+                    <div class="comp-card highlight">
+                        <div class="pill-tag">6 Integrated AWS Sources</div>
+                        <h3>Observed AWS Services</h3>
+                        <ul class="comp-list">
+                            <li><strong>AWS Glue:</strong> ETL job runs, triggers &amp; crawlers</li>
+                            <li><strong>Amazon S3:</strong> Object arrival events &amp; storage state</li>
+                            <li><strong>AWS Lambda:</strong> Serverless processing &amp; metrics</li>
+                            <li><strong>AWS Step Functions:</strong> Workflow state executions</li>
+                            <li><strong>Amazon CloudWatch:</strong> Logs, metrics &amp; alarm signals</li>
+                            <li><strong>Amazon EventBridge:</strong> System event bus routing</li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 5: SQS -->
-        <div class="slide slide-5 bg-pattern-cream" data-theme="light">
+        <!-- SLIDE 9: END-TO-END RELIABILITY WORKFLOW -->
+        <div class="slide slide-9 bg-pattern-dark" data-theme="dark">
             <div class="slide-layout">
                 <div>
-                    <div class="section-label">04 / Resilient Buffering</div>
-                    <div class="slide-title-bebas">AMAZON SQS: ABSORBING SPIKES &amp; FAULT TOLERANCE</div>
-                </div>
-                <div class="grid-3col">
-                    <div class="feature-box">
-                        <div class="box-icon">⚡</div>
-                        <h4>Buffering Load Spikes</h4>
-                        <p>Absorbs traffic surges during peak events. Messages wait safely in queue while consumers process at their maximum sustainable capacity.</p>
-                    </div>
-                    <div class="feature-box">
-                        <div class="box-icon">🔒</div>
-                        <h4>Visibility Timeout &amp; Retries</h4>
-                        <p>Hides processing messages temporarily. If consumer execution fails, visibility timeout expires and message becomes eligible for retry automatically.</p>
-                    </div>
-                    <div class="feature-box">
-                        <div class="box-icon">🛡️</div>
-                        <h4>DLQ &amp; Idempotency</h4>
-                        <p>Poison messages reaching max retry limit are isolated into a Dead-Letter Queue (DLQ) for inspection without blocking healthy pipeline traffic.</p>
-                    </div>
-                </div>
-                <div style="padding: clamp(12px, 1.8vh, 16px) clamp(16px, 2vw, 22px); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border-radius: 14px; border: 1px solid var(--light-border); border-left: 4px solid var(--coral); font-size: clamp(11px, 0.95vw, 13px); color: var(--black); font-weight: 600;">
-                    💡 <strong>Key Architectural Rule:</strong> Standard queues deliver at-least-once. Consumers MUST be designed idempotent using event ID deduplication.
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 6: LAMBDA -->
-        <div class="slide slide-6 bg-pattern-dark" data-theme="dark">
-            <div class="slide-layout">
-                <div>
-                    <div class="section-label">05 / Serverless Compute</div>
-                    <div class="slide-title-bebas light">AWS LAMBDA: AUTO-SCALING EVENT PROCESSING</div>
-                </div>
-                <div class="metrics-banner">
-                    <div class="metric-card">
-                        <div class="num">0 MS</div>
-                        <div class="label">Server Management</div>
-                        <div class="desc">Fully managed execution environment. Zero infrastructure overhead.</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="num">1000+</div>
-                        <div class="label">Concurrent Scaling</div>
-                        <div class="desc">Scales execution instances instantly based on SQS queue depth.</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="num">BATCH</div>
-                        <div class="label">Event Source Mapping</div>
-                        <div class="desc">Polls messages in configurable batches to maximize throughput efficiency.</div>
-                    </div>
-                </div>
-                <div style="font-size: clamp(11px, 0.95vw, 13px); color: var(--light-gray); line-height: 1.5; display: flex; align-items: center; gap: 8px;">
-                    <span class="pill-tag dark-bg">★ Optimization Tip</span> Reuse execution contexts for warm invocations and move database connection pools outside the handler function.
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 7: STEP FUNCTIONS -->
-        <div class="slide slide-7 bg-pattern-cream" data-theme="light">
-            <div class="slide-layout">
-                <div>
-                    <div class="section-label">06 / Workflow Orchestration</div>
-                    <div class="slide-title-bebas">AWS STEP FUNCTIONS: STATE MACHINE RESILIENCE</div>
+                    <div class="section-label">08 / Processing Pipeline</div>
+                    <div class="slide-title-bebas light">END-TO-END RELIABILITY WORKFLOW</div>
                 </div>
                 <div class="workflow-diagram">
                     <div class="state-step">
                         <div class="state-bubble">1</div>
-                        <div class="state-label">Validate Order</div>
+                        <div class="state-label">AWS Signals</div>
                     </div>
                     <div class="wf-arrow">➔</div>
                     <div class="state-step">
                         <div class="state-bubble">2</div>
-                        <div class="state-label">Process Payment</div>
+                        <div class="state-label">Ingest &amp; Normalize</div>
                     </div>
                     <div class="wf-arrow">➔</div>
                     <div class="state-step">
                         <div class="state-bubble">3</div>
-                        <div class="state-label">Check Inventory</div>
+                        <div class="state-label">Detect &amp; Rule Engine</div>
                     </div>
                     <div class="wf-arrow">➔</div>
                     <div class="state-step">
                         <div class="state-bubble">4</div>
-                        <div class="state-label">Update Database</div>
+                        <div class="state-label">Diagnose Root Cause</div>
+                    </div>
+                    <div class="wf-arrow">➔</div>
+                    <div class="state-step">
+                        <div class="state-bubble">5</div>
+                        <div class="state-label">Recommend &amp; Resolve</div>
                     </div>
                 </div>
                 <div class="grid-3col">
-                    <div class="feature-box">
-                        <h4>Retry Policies</h4>
-                        <p>Configurable backoff rate, interval seconds, and max attempts per specific exception type.</p>
+                    <div class="feature-box" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: rgba(255,255,255,0.12);">
+                        <h4 style="color: var(--cream);">Signal Normalization</h4>
+                        <p style="color: var(--light-gray);">Source adapters convert heterogeneous logs, events, and metrics into a common internal reliability model.</p>
                     </div>
-                    <div class="feature-box">
-                        <h4>Catch Blocks</h4>
-                        <p>Gracefully routes unrecoverable errors to fallback recovery handlers or notification workflows.</p>
+                    <div class="feature-box" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: rgba(255,255,255,0.12);">
+                        <h4 style="color: var(--cream);">Deterministic Detection</h4>
+                        <p style="color: var(--light-gray);">Rule-based engine flags pipeline failures, SLA breaches, and freshness delays instantly.</p>
                     </div>
-                    <div class="feature-box">
-                        <h4>Timeout Protection</h4>
-                        <p>Guarantees state executions cannot hang indefinitely due to external service freezes.</p>
+                    <div class="feature-box" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: rgba(255,255,255,0.12);">
+                        <h4 style="color: var(--cream);">Evidence Recommendation</h4>
+                        <p style="color: var(--light-gray);">Correlates multi-source evidence into concrete, actionable investigation steps for Data Engineers.</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 8: DYNAMODB -->
-        <div class="slide slide-8 bg-pattern-cream" data-theme="light">
+        <!-- SLIDE 10: INITIAL SYSTEM ARCHITECTURE (HERO SLIDE) -->
+        <div class="slide slide-10 bg-pattern-dark" data-theme="dark">
             <div class="slide-layout">
                 <div>
-                    <div class="section-label">07 / Scalable Persistence</div>
-                    <div class="slide-title-bebas">AMAZON DYNAMODB: ACCESS PATTERN-DRIVEN NOSQL</div>
-                </div>
-                <div class="db-grid">
-                    <div class="db-card">
-                        <h4><span class="pill-tag">PK / SK</span> Partition &amp; Sort Key Design</h4>
-                        <p>Organizes items into logical partitions (e.g. <code>PK = USER#123</code>, <code>SK = ORDER#99482</code>) to deliver consistent single-digit millisecond reads and writes at any scale.</p>
-                    </div>
-                    <div class="db-card">
-                        <h4><span class="pill-tag">GSI</span> Global Secondary Indexes</h4>
-                        <p>Provides secondary query dimensions (e.g. query orders by status or timestamp) without triggering expensive table scans.</p>
-                    </div>
-                </div>
-                <div style="padding: clamp(14px, 2vh, 20px) clamp(18px, 2vw, 24px); background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); border-left: 5px solid var(--coral); border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.03);">
-                    <strong style="color: var(--black); font-size: clamp(12px, 1vw, 14px);">Core DynamoDB Principle:</strong> Design table schemas strictly around application <em>access patterns</em> first, rather than traditional normalized relational models.
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 9: RELIABILITY MATRIX -->
-        <div class="slide slide-9 bg-pattern-dark" data-theme="dark">
-            <div class="slide-layout">
-                <div>
-                    <div class="section-label">08 / Fault Tolerance Architecture</div>
-                    <div class="slide-title-bebas light">MULTI-LAYER RELIABILITY MODEL</div>
+                    <div class="section-label">09 / Hero Architecture</div>
+                    <div class="slide-title-bebas light">INITIAL DATAPULSE SYSTEM ARCHITECTURE</div>
                 </div>
                 <div class="table-container">
                     <table class="matrix-table">
                         <thead>
                             <tr>
                                 <th>Architecture Layer</th>
-                                <th>Failure Scenario</th>
-                                <th>Reliability Mechanism</th>
+                                <th>Function &amp; Responsibility</th>
+                                <th>Proposed AWS Service</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>EventBridge</strong></td>
-                                <td>Downstream Target Unreachable</td>
-                                <td><span class="status-badge">Event Retry Policy</span> + <span class="status-badge">DLQ Target</span></td>
+                                <td><strong>Telemetry Ingestion</strong></td>
+                                <td>Capture &amp; route operational events asynchronously</td>
+                                <td><span class="status-badge">Amazon EventBridge</span> + <span class="status-badge">Amazon SQS</span></td>
                             </tr>
                             <tr>
-                                <td><strong>Amazon SQS</strong></td>
-                                <td>Traffic Burst / Consumer Failure</td>
-                                <td><span class="status-badge">Queue Buffer</span> + <span class="status-badge">Visibility Timeout</span> + <span class="status-badge">DLQ Isolation</span></td>
+                                <td><strong>Normalization / Processing</strong></td>
+                                <td>Convert raw telemetry into common data model</td>
+                                <td><span class="status-badge">AWS Lambda</span></td>
                             </tr>
                             <tr>
-                                <td><strong>AWS Lambda</strong></td>
-                                <td>Runtime Exception / Throttling</td>
-                                <td><span class="status-badge">Event Source Mapping</span> + <span class="status-badge">Batch Item Failure</span></td>
+                                <td><strong>Detection &amp; Diagnosis</strong></td>
+                                <td>Rule-based signal correlation &amp; incident state machine</td>
+                                <td><span class="status-badge">AWS Step Functions</span></td>
                             </tr>
                             <tr>
-                                <td><strong>Step Functions</strong></td>
-                                <td>Business Workflow Step Error</td>
-                                <td><span class="status-badge">State Machine Retry</span> + <span class="status-badge">Catch Fallback</span></td>
+                                <td><strong>Operational Store</strong></td>
+                                <td>Persist incidents, SLA state &amp; rules with low latency</td>
+                                <td><span class="status-badge">Amazon DynamoDB</span></td>
                             </tr>
                             <tr>
-                                <td><strong>DynamoDB</strong></td>
-                                <td>High Concurrency Write Surge</td>
-                                <td><span class="status-badge">On-Demand Capacity</span> + <span class="status-badge">ACID Transactions</span></td>
+                                <td><strong>Historical Analytics</strong></td>
+                                <td>Store large telemetry data &amp; historical artifacts</td>
+                                <td><span class="status-badge">Amazon S3</span></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
+                <div style="font-size: clamp(11px, 0.95vw, 13px); color: var(--light-gray); display: flex; align-items: center; gap: 8px;">
+                    <span class="pill-tag dark-bg">💡 Reliability Layer</span> DataPulse sits as a reliability intelligence layer ABOVE existing AWS workloads, using read-only integration.
+                </div>
             </div>
         </div>
 
-        <!-- SLIDE 10: THANK YOU & Q&A -->
-        <div class="slide slide-10 bg-pattern-cream" data-theme="light">
+        <!-- SLIDE 11: PROPOSED AWS SERVICE ROLES -->
+        <div class="slide slide-11 bg-pattern-cream" data-theme="light">
             <div class="slide-layout">
                 <div>
-                    <div class="section-label">09 / Presentation Closing &amp; Q&amp;A</div>
-                    <div class="slide-title-bebas">THANK YOU FOR LISTENING</div>
+                    <div class="section-label">10 / AWS Services</div>
+                    <div class="slide-title-bebas">AWS SERVICE RESPONSIBILITIES &amp; RATIONALE</div>
                 </div>
-
-                <div class="thankyou-banner">
-                    <div>
-                        <h3>THANK YOU FOR YOUR TIME &amp; EVALUATION</h3>
-                        <p>AWS Event-Driven Serverless Architecture — Capstone &amp; Weekly OJT Performance Review. I welcome your questions, feedback, and evaluation comments!</p>
+                <div class="grid-3col">
+                    <div class="feature-box">
+                        <div class="box-icon">⚡</div>
+                        <h4>EventBridge</h4>
+                        <p><strong>Role:</strong> Ingestion &amp; Routing.<br>Captures and routes operational events without coupling producers to consumers.</p>
                     </div>
-                    <div class="qa-badge">OPEN FOR Q&amp;A 💬</div>
+                    <div class="feature-box">
+                        <div class="box-icon">📥</div>
+                        <h4>Amazon SQS</h4>
+                        <p><strong>Role:</strong> Buffering &amp; Decoupling.<br>Prevents ingestion spikes from overloading processing compute during traffic bursts.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="box-icon">☁️</div>
+                        <h4>AWS Lambda</h4>
+                        <p><strong>Role:</strong> Serverless Processing.<br>Executes stateless normalization &amp; rule evaluation logic on demand.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="box-icon">⚙️</div>
+                        <h4>Step Functions</h4>
+                        <p><strong>Role:</strong> Workflow Orchestration.<br>Manages stateful multi-step diagnosis and retry/fallback rules.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="box-icon">🗄️</div>
+                        <h4>DynamoDB</h4>
+                        <p><strong>Role:</strong> Operational Persistence.<br>Stores incidents, pipeline health states, and rules with millisecond latency.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="box-icon">📊</div>
+                        <h4>CloudWatch</h4>
+                        <p><strong>Role:</strong> Telemetry Source.<br>Provides raw log streams, metric data, and alarm signals from workloads.</p>
+                    </div>
                 </div>
+                <div style="font-size: clamp(11px, 0.95vw, 13px); color: var(--gray); font-weight: 500; display: flex; align-items: center; gap: 8px;">
+                    <span class="pill-tag">★ Reasoning Sequence</span> Requirement ➔ Architecture Decision ➔ AWS Service Selection.
+                </div>
+            </div>
+        </div>
 
-                <div class="checklist-grid">
-                    <div class="check-item">
-                        <h5>Presenter Context</h5>
-                        <p>OJT Candidate Weekly Review &amp; Capstone Presentation Deck.</p>
+        <!-- SLIDE 12: END-TO-END INCIDENT SCENARIO -->
+        <div class="slide slide-12 bg-pattern-cream" data-theme="light">
+            <div class="slide-layout">
+                <div>
+                    <div class="section-label">11 / Incident Scenario</div>
+                    <div class="slide-title-bebas">CANONICAL INCIDENT SCENARIO: GLUE / S3 SLA BREACH</div>
+                </div>
+                <div class="workflow-diagram">
+                    <div class="state-step">
+                        <div class="state-bubble">1</div>
+                        <div class="state-label">Glue Delay</div>
                     </div>
-                    <div class="check-item">
-                        <h5>Key Topics Covered</h5>
-                        <p>AWS EventBridge, SQS, Lambda, Step Functions, and DynamoDB.</p>
+                    <div class="wf-arrow">➔</div>
+                    <div class="state-step">
+                        <div class="state-bubble">2</div>
+                        <div class="state-label">CloudWatch Signal</div>
                     </div>
-                    <div class="check-item">
-                        <h5>Evaluation Ready</h5>
-                        <p>Open for Q&amp;A, technical discussion, and evaluation feedback.</p>
+                    <div class="wf-arrow">➔</div>
+                    <div class="state-step">
+                        <div class="state-bubble">3</div>
+                        <div class="state-label">SLA Breach Detected</div>
+                    </div>
+                    <div class="wf-arrow">➔</div>
+                    <div class="state-step">
+                        <div class="state-bubble">4</div>
+                        <div class="state-label">Evidence Correlation</div>
+                    </div>
+                    <div class="wf-arrow">➔</div>
+                    <div class="state-step">
+                        <div class="state-bubble">5</div>
+                        <div class="state-label">Root Cause &amp; Rec</div>
+                    </div>
+                </div>
+                <div class="grid-3col">
+                    <div class="info-card">
+                        <h4>1. Telemetry &amp; Detection</h4>
+                        <p>Glue job runtime exceeds expected SLA. CloudWatch metric triggers DataPulse rule engine, creating Incident <code>INC-001</code>.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>2. Multi-Signal Correlation</h4>
+                        <p>DataPulse automatically correlates Glue logs, S3 bucket event timestamps, and Step Functions execution logs.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>3. Diagnosis &amp; Action</h4>
+                        <p>Identifies that S3 input file arrived 45m late. Recommends engineer inspect upstream data vendor delivery pipeline.</p>
                     </div>
                 </div>
             </div>
         </div>
+
+        <!-- SLIDE 13: DIAGNOSIS & RECOMMENDATION EXAMPLE -->
+        <div class="slide slide-13 bg-pattern-dark" data-theme="dark">
+            <div class="slide-layout">
+                <div>
+                    <div class="section-label">12 / Incident Deep-Dive</div>
+                    <div class="slide-title-bebas light">INCIDENT DIAGNOSIS &amp; RECOMMENDATION EXAMPLE</div>
+                </div>
+                <div class="incident-card-hero">
+                    <div class="incident-card-header">
+                        <div class="incident-id">INCIDENT #INC-001 — CUSTOMER_ETL_PIPELINE</div>
+                        <div class="incident-badge-group">
+                            <span class="status-badge" style="background: rgba(229,62,62,0.2); color: #FF5A5A; border-color: var(--coral);">SEVERITY: HIGH</span>
+                            <span class="status-badge" style="background: rgba(56,161,105,0.2); color: #81E6D9; border-color: #38A169;">STATE: DIAGNOSED</span>
+                        </div>
+                    </div>
+                    <div class="incident-body">
+                        <div>
+                            <div class="incident-section-title">Correlated Evidence Collected</div>
+                            <ul class="evidence-list">
+                                <li>AWS Glue Job <code>CustomerETLJob</code> runtime exceeded SLA threshold (45 min vs 15 min avg)</li>
+                                <li>Amazon S3 input bucket <code>s3://raw-customer-data/2026/08/10/</code> object arrival delayed by 40 minutes</li>
+                                <li>CloudWatch Logs show Glue worker idling waiting for S3 partition listing</li>
+                            </ul>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <div>
+                                <div class="incident-section-title">Probable Root Cause</div>
+                                <div class="probable-cause-box">
+                                    🔍 Upstream Data Arrival Delay: Expected input file arrived 40 minutes after scheduled SLA execution window.
+                                </div>
+                            </div>
+                            <div>
+                                <div class="incident-section-title">Recommended Next Investigation Steps</div>
+                                <div class="recommendation-box">
+                                    1. Check expected S3 object arrival timestamp against upstream provider SLA.<br>
+                                    2. Inspect upstream extraction pipeline run status.<br>
+                                    3. Verify data partition completeness before triggering manual re-run.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 14: MVP SCOPE VS. FUTURE VISION -->
+        <div class="slide slide-14 bg-pattern-cream" data-theme="light">
+            <div class="slide-layout">
+                <div>
+                    <div class="section-label">13 / Boundaries</div>
+                    <div class="slide-title-bebas">MVP SCOPE VS. FUTURE VISION</div>
+                </div>
+                <div class="comparison-grid">
+                    <div class="comp-card highlight">
+                        <div class="pill-tag">In Scope (8-Week MVP)</div>
+                        <h3>Deterministic &amp; Feasible</h3>
+                        <ul class="comp-list">
+                            <li>6 Monitored AWS Services (Glue, S3, Lambda, Step Func, CloudWatch, EventBridge).</li>
+                            <li>Rule-based detection (failures, delays, freshness, SLA breaches).</li>
+                            <li>Rule-based diagnosis &amp; evidence-backed recommendation engine.</li>
+                            <li>Least-privilege read-only IAM security model.</li>
+                            <li>Pipeline health &amp; SLA compliance dashboard analytics.</li>
+                        </ul>
+                    </div>
+                    <div class="comp-card">
+                        <div class="pill-tag" style="background: rgba(90,94,102,0.12); color: var(--gray); border-color: rgba(90,94,102,0.25);">Explicitly Post-MVP</div>
+                        <h3>Future Enhancements</h3>
+                        <ul class="comp-list">
+                            <li>AI-assisted Root Cause Analysis (LLM / ML correlation).</li>
+                            <li>Autonomous pipeline remediation &amp; auto-fixing.</li>
+                            <li>Enterprise multi-account AWS environment support.</li>
+                            <li>Broad non-AWS observability integrations (Snowflake, Databricks).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div style="font-size: clamp(11px, 0.95vw, 13px); color: var(--gray); font-weight: 500; display: flex; align-items: center; gap: 8px;">
+                    <span class="pill-tag">★ Feasibility Principle</span> Rule-based engine first to guarantee 8-week delivery; AI-assisted RCA later.
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 15: 8-WEEK DELIVERY ROADMAP -->
+        <div class="slide slide-15 bg-pattern-cream" data-theme="light">
+            <div class="slide-layout">
+                <div>
+                    <div class="section-label">14 / Project Roadmap</div>
+                    <div class="slide-title-bebas">8-WEEK DELIVERY ROADMAP</div>
+                </div>
+                <div class="timeline-grid">
+                    <div class="timeline-week">
+                        <div class="week-badge">WEEK 1</div>
+                        <h5>Architecture &amp; Spec</h5>
+                        <p>Problem definition, MVP scope, architecture hypothesis &amp; IAM security rules.</p>
+                    </div>
+                    <div class="timeline-week">
+                        <div class="week-badge">WEEK 2</div>
+                        <h5>Connect Layer</h5>
+                        <p>AWS read-only IAM role integration &amp; telemetry collection setup.</p>
+                    </div>
+                    <div class="timeline-week">
+                        <div class="week-badge">WEEK 3</div>
+                        <h5>Monitor Layer</h5>
+                        <p>Signal ingestion, normalization &amp; common reliability data model.</p>
+                    </div>
+                    <div class="timeline-week">
+                        <div class="week-badge">WEEK 4</div>
+                        <h5>Detect Layer</h5>
+                        <p>Reliability rules for pipeline failures, freshness delays &amp; SLA breaches.</p>
+                    </div>
+                    <div class="timeline-week">
+                        <div class="week-badge">WEEK 5</div>
+                        <h5>Diagnose Layer</h5>
+                        <p>Incident signal correlation engine &amp; probable cause rules.</p>
+                    </div>
+                    <div class="timeline-week">
+                        <div class="week-badge">WEEK 6</div>
+                        <h5>Recommend Layer</h5>
+                        <p>Actionable evidence-based investigation &amp; remediation step mapping.</p>
+                    </div>
+                    <div class="timeline-week">
+                        <div class="week-badge">WEEK 7</div>
+                        <h5>Dashboard &amp; Analytics</h5>
+                        <p>Pipeline health view, incident tracking UI &amp; SLA reliability score.</p>
+                    </div>
+                    <div class="timeline-week">
+                        <div class="week-badge">WEEK 8</div>
+                        <h5>Integration &amp; Demo</h5>
+                        <p>End-to-end integration, scenario testing, evaluation &amp; capstone demo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 16: CLOSING -->
+        <div class="slide slide-16 bg-pattern-cream" data-theme="light">
+            <div class="slide-layout" style="align-items: center; text-align: center; justify-content: center;">
+                <div class="section-label" style="justify-content: center;">15 / CONCLUSION</div>
+                
+                <div style="display: flex; flex-direction: column; align-items: center; gap: clamp(16px, 2.5vh, 28px); max-width: 900px; margin: 0 auto;">
+                    <h1 class="slide-title-bebas" style="font-size: min(100px, 8vw, 12vh); line-height: 0.9; letter-spacing: 3px; color: var(--color-ink);">
+                        THANK YOU FOR LISTENING
+                    </h1>
+                    
+                    <div style="width: 120px; height: 4px; background: linear-gradient(to right, transparent, var(--coral), transparent); border-radius: 2px;"></div>
+                    
+                    <p style="font-size: clamp(14px, 1.2vw, 18px); color: var(--color-ink-muted); font-weight: 500; letter-spacing: 0.5px;">
+                        DataPulse — AWS Data Reliability Monitoring Platform
+                    </p>
+                    
+                    <div class="qa-badge" style="margin-top: 14px;">
+                        OPEN FOR Q&amp;A 💬
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <!-- Navigation Chrome -->
     <div class="nav-dots" id="navDots"></div>
-    <div class="slide-counter" id="slideCounter">01 / 10</div>
+    <div class="slide-counter" id="slideCounter">01 / 16</div>
     <div class="nav-arrows" id="navArrows">
         <div class="nav-arrow" id="prevArrow" role="button" aria-label="Previous Slide">&#8592;</div>
         <div class="nav-arrow" id="nextArrow" role="button" aria-label="Next Slide">&#8594;</div>
