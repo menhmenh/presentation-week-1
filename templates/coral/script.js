@@ -25,6 +25,40 @@ class PresentationDeck {
         this.buildNavDots();
         this.bindEvents();
         this.updateState();
+        this.bindStepInteractions();
+    }
+
+    /** Wire up click-to-reveal detail panels on workflow-diagram steps */
+    bindStepInteractions() {
+        document.querySelectorAll('.workflow-diagram').forEach((diagram) => {
+            const steps = Array.from(diagram.querySelectorAll('.state-step[data-detail]'));
+            if (steps.length === 0) return;
+
+            const detailPanel = diagram.parentElement.querySelector('.wf-detail');
+            diagram.classList.add('has-interaction');
+
+            steps.forEach((step) => {
+                step.setAttribute('role', 'button');
+                step.setAttribute('tabindex', '0');
+                const select = () => {
+                    steps.forEach((s) => s.classList.remove('is-active'));
+                    step.classList.add('is-active');
+                    diagram.classList.add('is-focused');
+                    if (detailPanel) {
+                        const tag = step.querySelector('.state-label')?.textContent || '';
+                        detailPanel.innerHTML = `<span class="wf-detail-tag">${tag}</span><span>${step.dataset.detail}</span>`;
+                        detailPanel.classList.add('show');
+                    }
+                };
+                step.addEventListener('click', select);
+                step.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        select();
+                    }
+                });
+            });
+        });
     }
 
     /** Build dynamic pagination dots */

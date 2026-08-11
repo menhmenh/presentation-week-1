@@ -2087,3 +2087,218 @@ The core message is:
 > **EventBridge decides where an event goes. SQS makes delivery resilient. Lambda performs the computation. Step Functions manages complex workflows. DynamoDB stores the resulting state.**
 
 The technical section should therefore be presented as a **progressive architecture journey**, where each AWS service appears only when the system encounters a problem that requires its capability.
+# Scrum — Essential Knowledge for Presentation
+
+## Purpose
+
+The Scrum section should take approximately **2–3 slides**.
+
+The goal is NOT to teach Scrum in depth.
+
+The audience only needs to understand:
+
+1. What Scrum is
+2. How a Sprint works
+3. How Scrum creates continuous feedback and improvement
+4. How Scrum connects to the technical development of the project
+
+---
+
+# Slide 1 — What is Scrum?
+
+## Core Concept
+
+**Scrum is an Agile framework for developing and delivering products iteratively and incrementally.**
+
+Scrum is built around three fundamental ideas:
+
+* **Transparency** — everyone can see the current state of the work
+* **Inspection** — the team regularly evaluates progress and results
+* **Adaptation** — the team changes its plan or approach based on what it learns
+
+The basic idea:
+
+```text
+Product Backlog
+      ↓
+Sprint
+      ↓
+Working Increment
+      ↓
+Inspect
+      ↓
+Adapt
+      ↓
+Next Sprint
+```
+
+### Scrum Accountabilities
+
+Keep this brief:
+
+**Product Owner**
+
+* Maximizes product value
+* Orders the Product Backlog
+
+**Scrum Master**
+
+* Helps the team use Scrum effectively
+* Removes impediments and supports continuous improvement
+
+**Developers**
+
+* Create the usable product Increment
+* Plan and execute the technical work
+
+---
+
+# Slide 2 — How a Scrum Sprint Works
+
+A Sprint is a fixed-length period in which the team works toward a **Sprint Goal** and creates a usable Increment.
+
+```text
+Product Backlog
+      ↓
+Sprint Planning
+      ↓
+Sprint Backlog + Sprint Goal
+      ↓
+Development
+      ↓
+Daily Scrum
+      ↓
+Usable Increment
+      ↓
+Sprint Review
+      ↓
+Sprint Retrospective
+      ↓
+Next Sprint
+```
+
+### Key Scrum Events
+
+**Sprint Planning**
+
+* Decide why the Sprint is valuable
+* Select what work can be done
+* Plan how the work will be completed
+
+**Daily Scrum**
+
+* Inspect progress toward the Sprint Goal
+* Adapt the plan when necessary
+
+**Sprint Review**
+
+* Inspect the Increment with stakeholders
+* Gather feedback
+* Adapt the Product Backlog
+
+**Sprint Retrospective**
+
+* Inspect how the team worked
+* Identify improvements for the next Sprint
+
+### Key Idea
+
+Scrum is a continuous feedback loop:
+
+```text
+Build
+ ↓
+Inspect
+ ↓
+Learn
+ ↓
+Adapt
+ ↓
+Build Again
+```
+
+---
+
+# Slide 3 — From Scrum to Technical Architecture
+
+This slide should act as the **bridge between Scrum and AWS**.
+
+Scrum defines **how the team delivers the product**.
+
+The AWS architecture defines **how the product works technically**.
+
+Example:
+
+```text
+User Story
+    ↓
+Sprint Goal
+    ↓
+Technical Requirement
+    ↓
+Architecture
+    ↓
+Implementation
+    ↓
+Working Increment
+    ↓
+Sprint Review
+    ↓
+Feedback
+    ↓
+Next Sprint
+```
+
+### Example Technical Requirement
+
+Suppose the team has a requirement:
+
+> "When an order is created, the system should process it reliably."
+
+The team now needs to solve several technical problems:
+
+```text
+How do we route the event?
+        ↓
+EventBridge
+
+How do we handle traffic spikes and failures?
+        ↓
+SQS
+
+How do we process the event?
+        ↓
+Lambda
+
+How do we manage a multi-step workflow?
+        ↓
+Step Functions
+
+Where do we store the final state?
+        ↓
+DynamoDB
+```
+
+Therefore:
+
+```text
+SCRUM
+How we build
+     ↓
+USER STORY
+What we need
+     ↓
+AWS ARCHITECTURE
+How we implement it
+     ↓
+WORKING INCREMENT
+What we deliver
+```
+
+## Main Message
+
+Do not present Scrum and AWS as two unrelated topics.
+
+The narrative should be:
+
+> **Scrum gives the team a framework for delivering value iteratively. A Sprint turns requirements into working increments, and those requirements lead to technical architecture and implementation decisions.**

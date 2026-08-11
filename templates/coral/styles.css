@@ -498,6 +498,83 @@ html, body {
     text-align: center;
 }
 
+.state-step[data-detail] {
+    cursor: pointer;
+}
+
+.workflow-diagram.has-interaction .state-step[data-detail] {
+    transition: opacity 0.3s var(--ease-out-hallmark);
+}
+
+.workflow-diagram.has-interaction.is-focused .state-step[data-detail]:not(.is-active) {
+    opacity: 0.42;
+}
+
+.state-step.is-active .state-bubble {
+    transform: scale(1.16);
+    box-shadow: 0 12px 30px var(--coral-glow);
+}
+
+.state-step.is-active .state-label {
+    color: var(--coral-dark);
+}
+
+.slide-3 .state-step.is-active .state-label,
+.slide-6 .state-step.is-active .state-label,
+.slide-7 .state-step.is-active .state-label,
+.slide-9 .state-step.is-active .state-label,
+.slide-10 .state-step.is-active .state-label,
+.slide-13 .state-step.is-active .state-label {
+    color: #FF8A8A;
+}
+
+.wf-detail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: clamp(20px, 2.6vh, 26px);
+    padding: 0 4px;
+    font-size: clamp(12px, 1vw, 13.5px);
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.28s var(--ease-out-hallmark), transform 0.28s var(--ease-out-hallmark);
+}
+
+.wf-detail.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.wf-detail .wf-detail-tag {
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: white;
+    background: var(--coral);
+    padding: 3px 9px;
+    border-radius: 20px;
+}
+
+.slide-6 .wf-detail,
+.slide-3 .wf-detail {
+    color: var(--color-ink-light-muted);
+}
+
+.wf-hint {
+    font-size: clamp(10px, 0.85vw, 11.5px);
+    color: var(--color-ink-muted);
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.slide-6 .wf-hint {
+    color: var(--color-ink-light-muted);
+}
+
 .state-bubble {
     width: clamp(42px, 3.8vw, 54px);
     height: clamp(42px, 3.8vw, 54px);
