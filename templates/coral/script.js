@@ -26,6 +26,26 @@ class PresentationDeck {
         this.bindEvents();
         this.updateState();
         this.bindStepInteractions();
+        this.bindTocInteractions();
+    }
+
+    /** Wire up click-to-jump on table-of-contents / agenda items */
+    bindTocInteractions() {
+        document.querySelectorAll('[data-goto]').forEach((item) => {
+            item.setAttribute('role', 'button');
+            item.setAttribute('tabindex', '0');
+            const jump = () => {
+                const target = parseInt(item.dataset.goto, 10) - 1;
+                if (!Number.isNaN(target)) this.goToSlide(target);
+            };
+            item.addEventListener('click', jump);
+            item.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    jump();
+                }
+            });
+        });
     }
 
     /** Wire up click-to-reveal detail panels on workflow-diagram steps */
