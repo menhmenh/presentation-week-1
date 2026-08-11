@@ -144,7 +144,7 @@
                     <div class="section-label">03 / Event-Driven Architecture</div>
                     <div class="slide-title-bebas">WHY EVENT-DRIVEN ARCHITECTURE</div>
                 </div>
-                <div class="image-only-slide" style="margin-bottom: 16px;">
+                <div class="image-only-slide">
                     <img src="./images/event-driven.png" alt="Event-driven architecture overview" />
                 </div>
                 <div class="grid-3col">
@@ -850,8 +850,8 @@ THEN
                 <div>
                     <div class="section-label">08 / Security Architecture</div>
                     <div class="slide-title-bebas">READ-ONLY BY DESIGN</div>
+                    <p class="security-lede">DataPulse monitors a customer's AWS environment without storing long-lived credentials or modifying production resources.</p>
                 </div>
-                <p class="security-lede">DataPulse monitors a customer's AWS environment without storing long-lived credentials or modifying production resources.</p>
                 <div class="two-col-layout security-layout">
                     <div class="card-stack">
                         <div class="info-card">
@@ -867,39 +867,6 @@ THEN
                             <h4>Observe, Don't Execute</h4>
                             <p>DataPulse can detect incidents, investigate evidence, and recommend actions.</p>
                             <p><strong>MVP boundary:</strong> no write, delete, start, or stop permissions on customer production resources.</p>
-                        </div>
-                    </div>
-                    <div class="comp-card highlight" style="margin-top: 0;">
-                        <div class="pill-tag">Security Principles</div>
-                        <h3 style="margin-bottom: 8px;">Baked in, not bolted on</h3>
-                        <ul class="comp-list">
-                            <li>Least-privilege IAM</li>
-                            <li>Temporary STS credentials</li>
-                            <li>No long-lived AWS access keys</li>
-                            <li>Read-only monitoring permissions</li>
-                            <li>Encryption at rest and in transit</li>
-                            <li>Application audit logs + AWS CloudTrail</li>
-                            <li>DataPulse user authentication &amp; role-based access via Cognito</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="security-control-banner">
-                    <span>Customer Control Remains Intact</span>
-                    <strong>DataPulse observes the environment; the customer retains control of production changes.</strong>
-                </div>
-                <div class="two-col-layout">
-                    <div class="card-stack">
-                        <div class="info-card">
-                            <h4>AssumeRole Connection</h4>
-                            <p>Customer AWS Account ➔ AssumeRole ➔ DataPulse. No long-lived access keys are ever stored.</p>
-                        </div>
-                        <div class="info-card">
-                            <h4>Scoped Read-Only Access</h4>
-                            <p>CloudWatch Read, Glue Read, S3 Metadata Read, Lambda Read, Step Functions Read — nothing else.</p>
-                        </div>
-                        <div class="info-card">
-                            <h4>Observation, Not Execution</h4>
-                            <p>DataPulse can recommend a fix but does not automatically modify production resources in the MVP.</p>
                         </div>
                     </div>
                     <div class="comp-card highlight" style="margin-top: 0;">

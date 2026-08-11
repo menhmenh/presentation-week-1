@@ -99,30 +99,33 @@ html, body {
     transform: scale(1);
 }
 
-/* Responsive Centered Layout Wrapper */
+/* Responsive Layout Wrapper — Header anchored at top, body content centered in remaining space */
 .slide-layout {
     width: 100%;
     max-width: 1360px;
     height: 100%;
     max-height: 100vh;
     margin: 0 auto;
-    padding: clamp(20px, 3.7vh, 36px) clamp(24px, 4.8vw, 80px) clamp(18px, 2.8vh, 30px);
+    padding: clamp(24px, 4vh, 48px) clamp(24px, 4.8vw, 80px) clamp(24px, 3.5vh, 40px);
     display: flex;
     flex-direction: column;
-    justify-content: flex-start; /* Top-aligned: avoids large empty gaps on text-light slides */
+    justify-content: flex-start;
     align-items: stretch;
-    gap: clamp(20px, 3.3vh, 36px);
+    gap: clamp(12px, 1.8vh, 20px);
 }
 
-/* Vertical centering for the requested slide body sections */
-.presentation > .slide:nth-of-type(13) .slide-layout > :nth-child(2),
-.presentation > .slide:nth-of-type(14) .slide-layout > :nth-child(2),
-.presentation > .slide:nth-of-type(15) .slide-layout > :nth-child(2),
-.presentation > .slide:nth-of-type(16) .slide-layout > :nth-child(2),
-.presentation > .slide:nth-of-type(17) .slide-layout > :nth-child(2),
-.presentation > .slide:nth-of-type(21) .slide-layout > :nth-child(2),
-.presentation > .slide:nth-of-type(22) .slide-layout > :nth-child(2) {
+/* Header stays at the top */
+.slide-layout > :first-child {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* Body content cluster centered vertically in remaining space below header */
+.slide-layout > :first-child + * {
     margin-top: auto;
+}
+
+.slide-layout > :last-child {
     margin-bottom: auto;
 }
 
@@ -1489,24 +1492,75 @@ html, body {
     line-height: 1.4;
 }
 
-/* ===== IMAGE-ONLY SLIDE ===== */
+/* ===== FLOATING ANIMATION FOR IMAGES ===== */
+@keyframes floatAnimation {
+    0% {
+        transform: translateY(0px);
+        box-shadow: 0 16px 36px rgba(26, 26, 26, 0.09), 0 4px 12px rgba(26, 26, 26, 0.04);
+    }
+    50% {
+        transform: translateY(-8px);
+        box-shadow: 0 26px 50px rgba(26, 26, 26, 0.14), 0 8px 20px rgba(255, 90, 90, 0.08);
+    }
+    100% {
+        transform: translateY(0px);
+        box-shadow: 0 16px 36px rgba(26, 26, 26, 0.09), 0 4px 12px rgba(26, 26, 26, 0.04);
+    }
+}
+
+/* ===== IMAGE SLIDES (SLIDE 4 & SLIDE 5) ===== */
 .image-only-slide {
     width: 100%;
-    flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
 .image-only-slide img {
     max-width: 100%;
-    max-height: 100%;
+    max-height: clamp(260px, 45vh, 500px);
     width: auto;
     height: auto;
     object-fit: contain;
     border-radius: 18px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 16px 36px rgba(26, 26, 26, 0.09), 0 4px 12px rgba(26, 26, 26, 0.04);
+    animation: floatAnimation 5s ease-in-out infinite;
+    transition: transform 0.4s var(--ease-out-hallmark), box-shadow 0.4s var(--ease-out-hallmark);
+}
+
+.image-only-slide img:hover {
+    transform: translateY(-10px) scale(1.01);
+    box-shadow: 0 30px 60px rgba(26, 26, 26, 0.16), 0 10px 24px rgba(255, 90, 90, 0.12);
+}
+
+/* Slide 4 specific: dedicated image slide, enlarge image with floating effect */
+.slide-4 .image-only-slide {
+    flex: 1;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.slide-4 .image-only-slide img {
+    max-height: clamp(420px, 72vh, 800px);
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Slide 5 specific: architecture diagram with cards below */
+.slide-5 .image-only-slide img {
+    max-height: clamp(280px, 48vh, 540px);
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
 }
 
 /* ===== SLIDE 16: THANK YOU & CLOSING ===== */
