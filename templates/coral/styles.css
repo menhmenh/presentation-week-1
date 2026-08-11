@@ -114,6 +114,45 @@ html, body {
     gap: clamp(20px, 3.3vh, 36px);
 }
 
+/* Vertical centering for the requested slide body sections */
+.presentation > .slide:nth-of-type(13) .slide-layout > :nth-child(2),
+.presentation > .slide:nth-of-type(14) .slide-layout > :nth-child(2),
+.presentation > .slide:nth-of-type(15) .slide-layout > :nth-child(2),
+.presentation > .slide:nth-of-type(16) .slide-layout > :nth-child(2),
+.presentation > .slide:nth-of-type(17) .slide-layout > :nth-child(2),
+.presentation > .slide:nth-of-type(21) .slide-layout > :nth-child(2),
+.presentation > .slide:nth-of-type(22) .slide-layout > :nth-child(2) {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+/* Stair-step card layout for the detection slide */
+.presentation > .slide:nth-of-type(24) .grid-3col {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.1vw, 16px);
+    align-items: start;
+}
+
+.presentation > .slide:nth-of-type(24) .grid-3col > .info-card:nth-child(2) {
+    margin-top: clamp(18px, 2.2vh, 28px);
+}
+
+.presentation > .slide:nth-of-type(24) .grid-3col > .info-card:nth-child(3) {
+    margin-top: clamp(36px, 4.4vh, 56px);
+}
+
+.presentation > .slide:nth-of-type(24) .grid-3col > .info-card:nth-child(4) {
+    margin-top: clamp(10px, 1.4vh, 16px);
+}
+
+.presentation > .slide:nth-of-type(24) .grid-3col > .info-card:nth-child(5) {
+    margin-top: clamp(28px, 3.4vh, 42px);
+}
+
+.presentation > .slide:nth-of-type(24) .grid-3col > .info-card:nth-child(6) {
+    margin-top: clamp(46px, 5.2vh, 68px);
+}
+
 /* ===== UNIFIED STAGGERED ANIMATION PIPELINE ===== */
 /* Headers */
 .slide.active .section-label {
@@ -1064,6 +1103,57 @@ html, body {
     font-size: clamp(11px, 0.9vw, 12.5px);
     line-height: 1.5;
     color: var(--color-ink-muted);
+}
+
+.slide-28 .slide-layout > .two-col-layout:not(.security-layout) {
+    display: none;
+}
+
+.security-lede {
+    max-width: 900px;
+    font-size: clamp(13px, 1vw, 15px);
+    line-height: 1.45;
+    color: var(--color-ink-muted);
+    font-weight: 600;
+}
+
+.security-layout {
+    align-items: stretch;
+}
+
+.security-layout .info-card p + p {
+    margin-top: 6px;
+}
+
+.security-layout .info-card strong {
+    color: var(--color-ink);
+}
+
+.security-control-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: clamp(10px, 1.5vh, 14px) clamp(16px, 1.8vw, 22px);
+    background: var(--color-ink);
+    border-left: 5px solid var(--coral);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+}
+
+.security-control-banner span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(22px, 2vw, 30px);
+    color: var(--coral);
+    letter-spacing: 1.3px;
+    white-space: nowrap;
+}
+
+.security-control-banner strong {
+    color: var(--color-ink-light);
+    font-size: clamp(12px, 1vw, 14px);
+    line-height: 1.4;
+    text-align: right;
 }
 
 /* Success Criteria card layout */

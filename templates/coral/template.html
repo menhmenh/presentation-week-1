@@ -851,6 +851,42 @@ THEN
                     <div class="section-label">08 / Security Architecture</div>
                     <div class="slide-title-bebas">READ-ONLY BY DESIGN</div>
                 </div>
+                <p class="security-lede">DataPulse monitors a customer's AWS environment without storing long-lived credentials or modifying production resources.</p>
+                <div class="two-col-layout security-layout">
+                    <div class="card-stack">
+                        <div class="info-card">
+                            <h4>Assume Role, Not Access Keys</h4>
+                            <p><strong>Customer AWS Account &rarr; IAM Role &rarr; DataPulse</strong></p>
+                            <p>DataPulse uses AWS STS AssumeRole with temporary credentials. No long-lived AWS access keys are stored.</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>Least-Privilege Read Access</h4>
+                            <p>DataPulse receives only the permissions required for monitoring: CloudWatch metrics/logs, Glue job/run metadata, S3 object metadata, Lambda function status, and Step Functions execution status.</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>Observe, Don't Execute</h4>
+                            <p>DataPulse can detect incidents, investigate evidence, and recommend actions.</p>
+                            <p><strong>MVP boundary:</strong> no write, delete, start, or stop permissions on customer production resources.</p>
+                        </div>
+                    </div>
+                    <div class="comp-card highlight" style="margin-top: 0;">
+                        <div class="pill-tag">Security Principles</div>
+                        <h3 style="margin-bottom: 8px;">Baked in, not bolted on</h3>
+                        <ul class="comp-list">
+                            <li>Least-privilege IAM</li>
+                            <li>Temporary STS credentials</li>
+                            <li>No long-lived AWS access keys</li>
+                            <li>Read-only monitoring permissions</li>
+                            <li>Encryption at rest and in transit</li>
+                            <li>Application audit logs + AWS CloudTrail</li>
+                            <li>DataPulse user authentication &amp; role-based access via Cognito</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="security-control-banner">
+                    <span>Customer Control Remains Intact</span>
+                    <strong>DataPulse observes the environment; the customer retains control of production changes.</strong>
+                </div>
                 <div class="two-col-layout">
                     <div class="card-stack">
                         <div class="info-card">
@@ -886,32 +922,33 @@ THEN
             <div class="slide-layout">
                 <div>
                     <div class="section-label">08 / MVP Scope</div>
-                    <div class="slide-title-bebas">INITIAL MVP SCOPE AND FUTURE EXTENSIONS</div>
+                    <div class="slide-title-bebas">WHAT WE CAN REALISTICALLY BUILD IN 8 WEEKS</div>
                 </div>
                 <div class="comparison-grid">
                     <div class="comp-card highlight">
-                        <div class="pill-tag">In Scope (8-Week MVP)</div>
-                        <h3>Focused and feasible</h3>
+                        <div class="pill-tag">In Scope — 8-Week MVP</div>
+                        <h3>Focused and demonstrable</h3>
                         <ul class="comp-list">
-                            <li>Initial support for Glue, S3, Lambda, Step Functions, CloudWatch, and EventBridge.</li>
-                            <li>Rule-based detection for failures, delays, freshness issues, runtime anomalies, and SLA breaches.</li>
-                            <li>Rule-based diagnosis and evidence-backed recommendations.</li>
-                            <li>Least-privilege read-only IAM access for secure monitoring.</li>
+                            <li><strong>Core AWS observability</strong> — Monitor a focused set of AWS pipeline signals: Glue execution, S3 freshness metadata, Lambda status, Step Functions status, CloudWatch metrics/logs, and EventBridge events.</li>
+                            <li><strong>Reliability detection</strong> — Rule-based detection for pipeline failures, execution delays, freshness issues, runtime anomalies, and SLA breaches.</li>
+                            <li><strong>Diagnosis + recommendation</strong> — Correlate signals across services, identify a probable cause using deterministic rules, provide evidence, and recommend concrete next steps.</li>
+                            <li><strong>Secure integration</strong> — Connect customer AWS accounts through IAM AssumeRole with temporary credentials, least-privilege read-only access, and no production write permissions.</li>
+                            <li><strong>Minimum product experience</strong> — Register/configure a pipeline, view pipeline health from one dashboard, inspect incidents and correlated evidence, review probable cause and actions, and track incident status.</li>
                         </ul>
                     </div>
                     <div class="comp-card">
-                        <div class="pill-tag" style="background: rgba(90,94,102,0.12); color: var(--gray); border-color: rgba(90,94,102,0.25);">Explicitly Out of Scope</div>
-                        <h3>Deferred to keep 8 weeks realistic</h3>
+                        <div class="pill-tag" style="background: rgba(90,94,102,0.12); color: var(--gray); border-color: rgba(90,94,102,0.25);">Out of Scope — Future Iterations</div>
+                        <h3>Deferred to protect the MVP</h3>
                         <ul class="comp-list">
-                            <li>Multi-cloud support, Kubernetes / full infra observability.</li>
-                            <li>Automatic production remediation.</li>
-                            <li>Complex ML anomaly detection, advanced AI agents.</li>
-                            <li>Real-time streaming observability, enterprise-scale billing.</li>
+                            <li>Multi-cloud support (Azure / GCP)</li>
+                            <li>Kubernetes / infrastructure observability</li>
+                            <li>Automatic production remediation</li>
+                            <li>Advanced ML anomaly detection</li>
+                            <li>AI autonomous agents</li>
+                            <li>Real-time streaming observability</li>
+                            <li>Enterprise-scale multi-tenant features</li>
                         </ul>
                     </div>
-                </div>
-                <div style="font-size: clamp(11px, 0.95vw, 13px); color: var(--gray); font-weight: 500; display: flex; align-items: center; gap: 8px;">
-                    <span class="pill-tag">★ Feasibility principle</span> The MVP stays deterministic and practical so it can be built and evaluated within the planned timeline.
                 </div>
             </div>
         </div>
