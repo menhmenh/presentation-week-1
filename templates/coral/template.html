@@ -535,41 +535,44 @@
                     <table class="matrix-table">
                         <thead>
                             <tr>
-                                <th>Dimension</th>
-                                <th>Enterprise Platforms</th>
-                                <th>DataPulse</th>
+                                <th style="width: 22%;">Dimension</th>
+                                <th style="width: 39%;">Enterprise Platforms</th>
+                                <th class="col-highlight" style="width: 39%;">
+                                    DataPulse
+                                    <span class="badge-tag">OUR FOCUS</span>
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Focus</strong></td>
+                                <td class="dim-cell">Focus</td>
                                 <td>Broad observability</td>
-                                <td>AWS data reliability</td>
+                                <td class="col-highlight">AWS data reliability</td>
                             </tr>
                             <tr>
-                                <td><strong>Scope</strong></td>
+                                <td class="dim-cell">Scope</td>
                                 <td>Enterprise / multi-domain</td>
-                                <td>Pipeline-centric</td>
+                                <td class="col-highlight">Pipeline-centric</td>
                             </tr>
                             <tr>
-                                <td><strong>Setup</strong></td>
+                                <td class="dim-cell">Setup</td>
                                 <td>Comprehensive configuration</td>
-                                <td>Lightweight onboarding</td>
+                                <td class="col-highlight">Lightweight onboarding</td>
                             </tr>
                             <tr>
-                                <td><strong>Daily Use</strong></td>
+                                <td class="dim-cell">Daily Use</td>
                                 <td>Powerful, highly configurable</td>
-                                <td>Simple, focused workspace</td>
+                                <td class="col-highlight">Simple, focused workspace</td>
                             </tr>
                             <tr>
-                                <td><strong>Action</strong></td>
+                                <td class="dim-cell">Action</td>
                                 <td>Monitor &amp; investigate</td>
-                                <td>Detect → Diagnose → Recommend</td>
+                                <td class="col-highlight">Detect &rarr; Diagnose &rarr; Recommend</td>
                             </tr>
                             <tr>
-                                <td><strong>Target</strong></td>
+                                <td class="dim-cell">Target</td>
                                 <td>Platform / DevOps / Data teams</td>
-                                <td>Data Engineers</td>
+                                <td class="col-highlight">Data Engineers</td>
                             </tr>
                         </tbody>
                     </table>
@@ -606,7 +609,7 @@
                         <div class="svc-desc">Suggests concrete next steps for investigation or fix.</div>
                     </div>
                 </div>
-                <div class="comp-card highlight" style="margin-top: 0;">
+                <div class="comp-card highlight">
                     <div class="pill-tag">Value Proposition</div>
                     <ul class="comp-list" style="margin-top: 8px;">
                         <li>Transforms distributed AWS observability signals into one unified, actionable view of data reliability.</li>
@@ -896,11 +899,11 @@ THEN
                         <div class="pill-tag">In Scope — 8-Week MVP</div>
                         <h3>Focused and demonstrable</h3>
                         <ul class="comp-list">
-                            <li><strong>Core AWS observability</strong> — Monitor a focused set of AWS pipeline signals: Glue execution, S3 freshness metadata, Lambda status, Step Functions status, CloudWatch metrics/logs, and EventBridge events.</li>
-                            <li><strong>Reliability detection</strong> — Rule-based detection for pipeline failures, execution delays, freshness issues, runtime anomalies, and SLA breaches.</li>
-                            <li><strong>Diagnosis + recommendation</strong> — Correlate signals across services, identify a probable cause using deterministic rules, provide evidence, and recommend concrete next steps.</li>
-                            <li><strong>Secure integration</strong> — Connect customer AWS accounts through IAM AssumeRole with temporary credentials, least-privilege read-only access, and no production write permissions.</li>
-                            <li><strong>Minimum product experience</strong> — Register/configure a pipeline, view pipeline health from one dashboard, inspect incidents and correlated evidence, review probable cause and actions, and track incident status.</li>
+                            <li><strong>Core AWS telemetry</strong> — Glue, S3, Lambda, Step Functions, CloudWatch &amp; EventBridge.</li>
+                            <li><strong>Rule-based detection</strong> — Failures, delays, freshness issues, anomalies &amp; SLA breaches.</li>
+                            <li><strong>Automated diagnosis</strong> — Correlate signals, pinpoint root cause &amp; recommend fixes.</li>
+                            <li><strong>Zero-risk IAM security</strong> — Temporary STS AssumeRole, read-only access.</li>
+                            <li><strong>Single-pane workspace</strong> — Register pipelines, inspect evidence &amp; track resolution.</li>
                         </ul>
                     </div>
                     <div class="comp-card">
@@ -908,12 +911,12 @@ THEN
                         <h3>Deferred to protect the MVP</h3>
                         <ul class="comp-list">
                             <li>Multi-cloud support (Azure / GCP)</li>
-                            <li>Kubernetes / infrastructure observability</li>
-                            <li>Automatic production remediation</li>
+                            <li>Kubernetes &amp; infrastructure observability</li>
+                            <li>Automated production remediation</li>
                             <li>Advanced ML anomaly detection</li>
                             <li>AI autonomous agents</li>
                             <li>Real-time streaming observability</li>
-                            <li>Enterprise-scale multi-tenant features</li>
+                            <li>Enterprise multi-tenant features</li>
                         </ul>
                     </div>
                 </div>
@@ -988,9 +991,9 @@ THEN
                 <div>
                     <div class="section-label">09 / Success Criteria</div>
                     <div class="slide-title-bebas">WHAT "DONE" LOOKS LIKE FOR THE MVP</div>
+                    <p class="success-lede" style="margin-top: 6px;">A production-like, end-to-end reliability workflow — not just a monitoring dashboard.</p>
                 </div>
                 <div class="success-layout">
-                    <p class="success-lede">A production-like, end-to-end reliability workflow — not just a monitoring dashboard.</p>
 
                     <div class="success-card-grid">
                         <div class="success-card">
@@ -1035,22 +1038,6 @@ THEN
 
                     <div class="success-done-banner">Done = Detection &rarr; Diagnosis &rarr; Recommendation &rarr; Resolution</div>
                 </div>
-                <div class="two-col-layout">
-                    <div class="card-stack">
-                        <div class="info-card"><h4>End-to-End Demonstration</h4><p>A Data Engineer can connect an AWS environment, register a pipeline, and see failure → detection → diagnosis → recommendation → resolution in one flow.</p></div>
-                        <div class="info-card"><h4>Read-Only, No Long-Lived Credentials</h4><p>The entire AWS integration works without static access keys, verified end to end.</p></div>
-                    </div>
-                    <div class="table-container">
-                        <table class="matrix-table">
-                            <thead><tr><th>Technical Target</th><th>Goal</th></tr></thead>
-                            <tbody>
-                                <tr><td>Event detection latency</td><td><span class="status-badge">&lt; 1 minute</span></td></tr>
-                                <tr><td>Supported incident scenarios</td><td><span class="status-badge">≥ 5</span></td></tr>
-                                <tr><td>Recommendation coverage</td><td><span class="status-badge">≥ 80% of MVP incident types</span></td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
             </div>
         </div>
 
@@ -1061,22 +1048,42 @@ THEN
                     <div class="section-label">10 / Future Vision</div>
                     <div class="slide-title-bebas">BEYOND THE MVP</div>
                 </div>
-                <div class="grid-4col">
-                    <div class="feature-box">
-                        <h4>AI-Assisted Diagnosis</h4>
-                        <p>CloudWatch logs + metrics + incident history fed to an LLM for root-cause summaries and recommendations.</p>
+                <div class="vision-grid-2x2">
+                    <div class="vision-card">
+                        <div class="vision-header">
+                            <span class="pill-tag">Phase 01 &bull; Gen-AI Intelligence</span>
+                            <span class="vision-num">01</span>
+                        </div>
+                        <h3>AI-Assisted Diagnosis</h3>
+                        <p>CloudWatch logs, metrics, and incident history fed directly to an LLM for automated root-cause summaries and actionable fix recommendations.</p>
+                        <div class="vision-flow-pill">Logs + Metrics + History &rarr; LLM Root Cause Engine</div>
                     </div>
-                    <div class="feature-box">
-                        <h4>Predictive Reliability</h4>
-                        <p>Forecast SLA risk before it happens, e.g. "this pipeline has a high probability of missing its SLA."</p>
+                    <div class="vision-card">
+                        <div class="vision-header">
+                            <span class="pill-tag">Phase 02 &bull; Proactive SLA Shield</span>
+                            <span class="vision-num">02</span>
+                        </div>
+                        <h3>Predictive Reliability</h3>
+                        <p>Forecast SLA risk before failures happen using trend analysis. Alert engineers before data delays impact downstream business consumers.</p>
+                        <div class="vision-flow-pill">Trend Signals &rarr; SLA Risk Probability Alert</div>
                     </div>
-                    <div class="feature-box">
-                        <h4>Auto-Remediation</h4>
-                        <p>Detect ➔ Recommend ➔ Human Approval ➔ Execute — only for approved, low-risk actions.</p>
+                    <div class="vision-card">
+                        <div class="vision-header">
+                            <span class="pill-tag">Phase 03 &bull; Closed-Loop Automation</span>
+                            <span class="vision-num">03</span>
+                        </div>
+                        <h3>Auto-Remediation</h3>
+                        <p>Automated resolution workflows for low-risk, pre-approved operational actions with human-in-the-loop safety controls.</p>
+                        <div class="vision-flow-pill">Detect &rarr; Recommend &rarr; Human Approval &rarr; Execute</div>
                     </div>
-                    <div class="feature-box">
-                        <h4>Data Lineage</h4>
-                        <p>Source ➔ Ingestion ➔ Transformation ➔ Warehouse ➔ Dashboard, visualized end to end.</p>
+                    <div class="vision-card">
+                        <div class="vision-header">
+                            <span class="pill-tag">Phase 04 &bull; Pipeline Graph Visualizer</span>
+                            <span class="vision-num">04</span>
+                        </div>
+                        <h3>Data Lineage</h3>
+                        <p>Full visual graph tracing data movement from source ingestion through transformation pipelines down to warehouse dashboards.</p>
+                        <div class="vision-flow-pill">Source &rarr; Ingestion &rarr; Warehouse &rarr; Dashboard</div>
                     </div>
                 </div>
             </div>
