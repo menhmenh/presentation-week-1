@@ -111,91 +111,97 @@
 
 ### SLIDE 06: EDA DEEP DIVE 1/6 — AMAZON EVENTBRIDGE
 - **Tiêu đề:** AMAZON EVENTBRIDGE — EVENT ROUTER
-- **Thời lượng:** 50 giây
-- **Mục tiêu:** Phân tích vai trò định tuyến sự cố của EventBridge trong kiến trúc.
+- **Thời lượng:** 35 giây
+- **Mục tiêu:** Trình bày 3 điểm nhấn kiến trúc về bộ định tuyến sự kiện EventBridge.
 
 > **💬 Lời thoại:**
-> *"Đi sâu vào thành phần EDA đầu tiên: **Amazon EventBridge** đóng vai trò là **Event Router** — Bộ định tuyến sự kiện trung tâm.*
+> *"Đi sâu vào thành phần đầu tiên: **Amazon EventBridge** đóng vai trò là **Event Router** — Bộ định tuyến sự kiện trung tâm.*
 > 
-> *- **Why it matters:** EventBridge có khả năng nhận sự kiện từ hàng chục nguồn khác nhau và đẩy tới đúng dịch vụ đích dựa trên cơ chế khớp mẫu (pattern matching).*
-> *- **Usage pattern:** Trong DataPulse, khi các Glue job hoàn thành, S3 có file mới, hoặc Step Functions thay đổi trạng thái, tất cả sẽ bắn event lên EventBridge Bus.*
-> *- **Limitation cần lưu ý:** Cơ chế giao tin là 'at-least-once', do đó các dịch vụ xử lý phía sau phải thiết kế cơ chế chống trùng lặp (Idempotent)."*
+> *Trên slide tóm tắt 3 điểm cốt lõi:*
+> 1. ***Decoupled Event Routing:** Định tuyến sự kiện thông minh dựa trên khớp mẫu (pattern matching) mà bên phát tin không cần biết bên nhận tin.*
+> 2. ***Pattern-Based Filtering:** Đẩy các trạng thái thay đổi từ Glue hay S3 lên bus trung tâm để kích hoạt luồng xử lý.*
+> 3. ***At-Least-Once Delivery:** Đảm bảo giao tin cậy nhưng yêu cầu các dịch vụ Consumer phía sau phải xử lý chống trùng lặp (Idempotent).*
 
-- **📌 Mẹo tương tác:** Chỉ vào hình ảnh EventBridge ở trung tâm sơ đồ.
+- **📌 Mẹo tương tác:** Rà tay theo 3 gạch đầu dòng ngắn gọn trên slide.
 
 ---
 
 ### SLIDE 07: EDA DEEP DIVE 2/6 — AMAZON SQS
 - **Tiêu đề:** AMAZON SQS — BUFFER & DECOUPLER
-- **Thời lượng:** 50 giây
-- **Mục tiêu:** Giải thích vai trò hàng đợi đệm SQS giúp hệ thống không bị quá tải.
+- **Thời lượng:** 35 giây
+- **Mục tiêu:** Trình bày 3 điểm nhấn kiến trúc về hàng đợi đệm SQS.
 
 > **💬 Lời thoại:**
 > *"Thành phần thứ hai là **Amazon SQS** — đóng vai trò **Buffer & Decoupler** (Hàng đợi đệm).*
 > 
-> *- **Why it matters:** SQS giúp hấp thụ các đợt lưu lượng tăng đột biến (traffic spikes), bảo vệ các dịch vụ xử lý phía sau không bị quá tải.*
-> *- **Usage pattern:** SQS nằm giữa EventBridge và Lambda. Khi sự kiện nổ ra dồn dập, SQS lưu giữ tin nhắn an toàn trong hộp thư bền vững để Lambda rút ra xử lý dần theo từng batch.*
-> *- **Limitation cần lưu ý:** Cần cấu hình Dead-Letter Queue (DLQ) chuẩn xác để hứng các tin nhắn lỗi dai dẳng, tránh mất mát dữ liệu."*
+> *3 điểm nhấn quan trọng:*
+> 1. ***Burst Absorption:** Đóng vai trò tấm đệm hấp thụ các đợt lưu lượng sự cố tăng đột biến, phân rã tốc độ nhận tin và tốc độ xử lý.*
+> 2. ***Fault-Tolerant Retries:** Lưu giữ tin nhắn an toàn trong hàng đợi khi các hàm compute phía sau gặp sự cố hoặc đang nghẽn.*
+> 3. ***Dead-Letter Handling:** Tích hợp hàng đợi Dead-Letter (DLQ) để cô lập các tin nhắn lỗi dai dẳng phục vụ kiểm tra và xử lý lại thủ công.*
 
-- **📌 Mẹo tương tác:** Nhấn mạnh vai trò 'tấm đệm an toàn' của SQS khi hệ thống bị quá tải.
+- **📌 Mẹo tương tác:** Nhấn mạnh tính chịu tải và an toàn dữ liệu của SQS.
 
 ---
 
 ### SLIDE 08: EDA DEEP DIVE 3/6 — AWS LAMBDA
 - **Tiêu đề:** AWS LAMBDA — EVENT PROCESSOR
-- **Thời lượng:** 50 giây
-- **Mục tiêu:** Nêu bật khả năng tính toán serverless linh hoạt của Lambda.
+- **Thời lượng:** 35 giây
+- **Mục tiêu:** Trình bày 3 điểm nhấn kiến trúc về mô hình xử lý Serverless Lambda.
 
 > **💬 Lời thoại:**
-> *"Thành phần thứ ba là **AWS Lambda** — **Event Processor** xử lý sự kiện.*
+> *"Thành phần thứ ba là **AWS Lambda** — **Event Processor** xử lý sự kiện Serverless.*
 > 
-> *- **Why it matters:** Đây là mô hình compute Serverless trả phí chính xác theo số lượt kích hoạt (pay-per-invocation), tự động co giãn theo dung lượng hàng đợi mà không cần quản lý máy chủ.*
-> *- **Usage pattern:** Khi SQS có tin nhắn mới, Lambda được kích hoạt để bóc tách dữ liệu telemetry, chuẩn hóa thông tin và thực thi các quy tắc phát hiện sự cố.*
-> *- **Limitation cần lưu ý:** Giới hạn thời gian chạy tối đa 15 phút và hiện tượng Cold Start, vì vậy Lambda chỉ nên làm các tác vụ nhỏ, nhanh và gói gọn."*
+> *3 điểm nhấn quan trọng:*
+> 1. ***Serverless Compute:** Tự động co giãn theo dung lượng tin nhắn SQS với mô hình tính phí pay-per-invocation.*
+> 2. ***Telemetry Normalization:** Bóc tách các payload sự kiện thô của AWS và chuyển đổi thành mô hình dữ liệu độ tin cậy chuẩn hóa.*
+> 3. ***Stateless Execution:** Xử lý nhanh các tác vụ đơn lẻ dưới 15 phút và lưu trạng thái vào DynamoDB để phục vụ xâu chuỗi sự cố.*
 
 ---
 
 ### SLIDE 09: EDA DEEP DIVE 4/6 — AWS STEP FUNCTIONS
 - **Tiêu đề:** AWS STEP FUNCTIONS — WORKFLOW ORCHESTRATOR
-- **Thời lượng:** 50 giây
-- **Mục tiêu:** Giới thiệu công cụ điều phối luồng quy trình phức tạp.
+- **Thời lượng:** 35 giây
+- **Mục tiêu:** Trình bày 3 điểm nhấn kiến trúc về bộ điều phối Step Functions.
 
 > **💬 Lời thoại:**
-> *"Thành phần thứ tư là **AWS Step Functions** — **Workflow Orchestrator** điều phối luồng làm việc.*
+> *"Thành phần thứ tư là **AWS Step Functions** — **Workflow Orchestrator** điều phối luồng quy trình.*
 > 
-> *- **Why it matters:** Nếu Lambda xử lý các tác vụ đơn lẻ, thì Step Functions giúp kết nối chuỗi nhiều bước phức tạp với cơ chế xử lý lỗi và thử lại (retry/catch) được định nghĩa sẵn.*
-> *- **Usage pattern:** Trong DataPulse, Step Functions điều phối quy trình chẩn đoán: Thu thập bằng chứng ➔ Đánh giá quy tắc ➔ Xác định nguyên nhân ➔ Đưa ra gợi ý khắc phục.*
-> *- **Limitation cần lưu ý:** Định nghĩa State Machine bằng ASL/JSON đòi hỏi quản lý phiên bản cẩn thận để tránh tăng chi phí chuyển đổi trạng thái."*
+> *3 điểm nhấn quan trọng:*
+> 1. ***Multi-Step Orchestration:** Điều phối chuỗi chẩn đoán nhiều bước với quy tắc xử lý lỗi và thử lại tích hợp sẵn.*
+> 2. ***Visual Debugging:** Theo dõi trực quan lịch sử thực thi trạng thái qua từng bước chẩn đoán.*
+> 3. ***Deterministic State Machines:** Kết nối các hàm Lambda, trạng thái chờ và nhánh điều kiện thành một cỗ máy trạng thái hoàn chỉnh.*
 
 ---
 
 ### SLIDE 10: EDA DEEP DIVE 5/6 — AMAZON DYNAMODB
 - **Tiêu đề:** AMAZON DYNAMODB — OPERATIONAL STATE STORE
-- **Thời lượng:** 50 giây
-- **Mục tiêu:** Giải thích lý do chọn DynamoDB làm kho lưu trữ trạng thái sự cố tốc độ cao.
+- **Thời lượng:** 35 giây
+- **Mục tiêu:** Trình bày 3 điểm nhấn kiến trúc về kho lưu trữ trạng thái DynamoDB.
 
 > **💬 Lời thoại:**
 > *"Thành phần thứ năm là **Amazon DynamoDB** — **Operational State Store** lưu trữ trạng thái vận hành.*
 > 
-> *- **Why it matters:** Cơ sở dữ liệu NoSQL cung cấp tốc độ đọc/ghi phản hồi dưới 10 miligiây (single-digit millisecond) với khả năng tự động mở rộng không giới hạn.*
-> *- **Usage pattern:** DynamoDB lưu trữ danh sách các pipeline đang giám sát, trạng thái sự cố hiện tại, và lịch sử chạy gần nhất để Dashboard truy xuất tức thì.*
-> *- **Limitation cần lưu ý:** DynamoDB tối ưu cho truy vấn theo khóa chính (Key-value), nên các truy vấn phân tích tổng hợp phức tạp theo thời gian sẽ cần đẩy sang kho lưu trữ phụ như S3 + Athena."*
+> *3 điểm nhấn quan trọng:*
+> 1. ***High-Speed Point Lookups:** Đạt tốc độ đọc/ghi dưới 10 miligiây cho các trạng thái pipeline và bản ghi sự cố.*
+> 2. ***Key-Value Architecture:** Tối ưu theo dõi trạng thái thời gian thực và metadata theo ID của từng pipeline.*
+> 3. ***Operational Indexing:** Phục vụ truy xuất Dashboard siêu tốc, đẩy các phân tích lịch sử xu hướng dài hạn sang S3/Athena.*
 
 ---
 
 ### SLIDE 11: EDA DEEP DIVE 6/6 — AMAZON CLOUDWATCH
 - **Tiêu đề:** AMAZON CLOUDWATCH — TELEMETRY SOURCE
-- **Thời lượng:** 50 giây
-- **Mục tiêu:** Khẳng định CloudWatch là nguồn cung cấp dữ liệu giám sát gốc.
+- **Thời lượng:** 35 giây
+- **Mục tiêu:** Trình bày 3 điểm nhấn kiến trúc về nguồn dữ liệu đo đạc CloudWatch.
 
 > **💬 Lời thoại:**
-> *"Thành phần EDA thứ sáu là **Amazon CloudWatch** — **Telemetry Source** nguồn dữ liệu đo đạc gốc.*
+> *"Thành phần cuối cùng trong nhóm dịch vụ là **Amazon CloudWatch** — **Telemetry Source**.*
 > 
-> *- **Why it matters:** CloudWatch là nơi tập trung mặc định toàn bộ Logs, Metrics và Alarms của hạ tầng AWS mà không cần cài đặt thêm agent phức tạp.*
-> *- **Usage pattern:** DataPulse đọc dữ liệu thời gian chạy của Glue, log lỗi của Lambda và metrics từ CloudWatch để làm bằng chứng chẩn đoán.*
-> *- **Limitation cần lưu ý:** Mặc dù CloudWatch chứa rất nhiều dữ liệu, nhưng tự bản thân nó **không có khả năng xâu chuỗi mối tương quan** giữa các dịch vụ khác nhau — và đây chính là khoảng trống mà DataPulse sẽ giải quyết."*
+> *3 điểm nhấn quan trọng:*
+> 1. ***Native Telemetry Source:** Bộ thu thập mặc định cho AWS metrics, log groups và cảnh báo dịch vụ.*
+> 2. ***Zero-Agent Visibility:** Thu thập log và metrics thô mà không cần cài đặt thêm agent phức tạp.*
+> 3. ***Scattered Evidence:** Cung cấp các tín hiệu nền tảng rải rác mà DataPulse sẽ xâu chuỗi mối tương quan.*
 
-- **📌 Mẹo chuyển ý:** Chuyển từ hạ tầng AWS sang bài toán thực tế của doanh nghiệp.
+- **📌 Mẹo chuyển ý:** Chuyển từ các dịch vụ hạ tầng sang bài toán thực tế của Data Reliability.
 
 ---
 

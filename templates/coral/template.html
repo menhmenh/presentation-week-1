@@ -189,26 +189,11 @@
                         <div class="svc-role-tag">Role: Event Router</div>
                     </div>
                     <div class="deepdive-body">
-                        <div class="dd-block dd-why">
-                            <div class="dd-label">Why it matters</div>
-                            <ul class="dd-list">
-                            <li>Routes events from many independent producers to the correct downstream consumer, purely by matching event patterns.</li>
-                            <li>The producer never needs to know who's listening — that's the core decoupling win.</li>
-                            </ul>
-                        </div>
-                        <div class="dd-block">
-                            <div class="dd-label">Typical usage pattern</div>
-                            <ul class="dd-list">
-                            <li>Services publish state-change events onto a shared event bus — e.g. a job finishing, a file arriving, a workflow completing.</li>
-                            <li>Rules match on event pattern and forward matches to the right target: a queue, a function, or a workflow.</li>
-                            </ul>
-                        </div>
-                        <div class="dd-block dd-drawback">
-                            <div class="dd-label">Drawback / limitation</div>
-                            <ul class="dd-list">
-                            <li>Delivery is at-least-once, so downstream consumers must be built to handle duplicates (idempotent).</li>
-                            <li>Routing logic lives in JSON pattern rules — easy to get wrong and hard to unit test.</li>
-                            <li>A shared default bus gets noisy fast without disciplined bus and rule separation.</li>
+                        <div class="comp-card highlight" style="height: 100%; justify-content: center;">
+                            <ul class="comp-list">
+                                <li><strong>Decoupled Event Routing:</strong> Matches event patterns and routes signals without producers knowing downstream consumers.</li>
+                                <li><strong>Pattern-Based Filtering:</strong> Publishes state changes (Glue, S3) onto a central bus to trigger queues or workflows.</li>
+                                <li><strong>At-Least-Once Delivery:</strong> Delivers events reliably while requiring idempotent consumers to handle duplicates safely.</li>
                             </ul>
                         </div>
                     </div>
@@ -232,26 +217,11 @@
                         <div class="svc-role-tag">Role: Buffer / Decoupler</div>
                     </div>
                     <div class="deepdive-body">
-                        <div class="dd-block dd-why">
-                            <div class="dd-label">Why it matters</div>
-                            <ul class="dd-list">
-                            <li>Absorbs bursts and decouples the rate events arrive at from the rate they get processed.</li>
-                            <li>Retains messages safely if a downstream consumer is throttled, slow, or temporarily down.</li>
-                            </ul>
-                        </div>
-                        <div class="dd-block">
-                            <div class="dd-label">Typical usage pattern</div>
-                            <ul class="dd-list">
-                            <li>Sits between an event source and a compute consumer as a durable, ordered mailbox.</li>
-                            <li>The consumer polls the queue in small batches, with a visibility timeout sized to its processing time.</li>
-                            </ul>
-                        </div>
-                        <div class="dd-block dd-drawback">
-                            <div class="dd-label">Drawback / limitation</div>
-                            <ul class="dd-list">
-                            <li>At-least-once delivery means duplicate processing is possible.</li>
-                            <li>Standard queues don't guarantee order — FIFO queues fix that but trade away throughput.</li>
-                            <li>Messages that keep failing need a dead-letter queue, which then needs its own monitoring and redrive process.</li>
+                        <div class="comp-card highlight" style="height: 100%; justify-content: center;">
+                            <ul class="comp-list">
+                                <li><strong>Burst Absorption:</strong> Acts as a durable queue buffer to decouple high-volume event ingestion from processing rate.</li>
+                                <li><strong>Fault-Tolerant Retries:</strong> Holds unprocessed telemetry safely when downstream compute is throttled or recovering.</li>
+                                <li><strong>Dead-Letter Handling:</strong> Pairs with DLQ to isolate unprocessable messages for auditing and manual redrive.</li>
                             </ul>
                         </div>
                     </div>
@@ -275,26 +245,11 @@
                         <div class="svc-role-tag">Role: Event Processor</div>
                     </div>
                     <div class="deepdive-body">
-                        <div class="dd-block dd-why">
-                            <div class="dd-label">Why it matters</div>
-                            <ul class="dd-list">
-                            <li>Pay-per-invocation compute that scales automatically with queue depth or event volume.</li>
-                            <li>No servers to manage for a bursty, low-to-medium volume workload.</li>
-                            </ul>
-                        </div>
-                        <div class="dd-block">
-                            <div class="dd-label">Typical usage pattern</div>
-                            <ul class="dd-list">
-                            <li>Triggered by an event source (queue, bus, or API) to run a small, focused unit of processing logic.</li>
-                            <li>Typically normalizes data, evaluates simple rules, writes a result, or kicks off a longer workflow.</li>
-                            </ul>
-                        </div>
-                        <div class="dd-block dd-drawback">
-                            <div class="dd-label">Drawback / limitation</div>
-                            <ul class="dd-list">
-                            <li>A 15-minute max execution time and cold starts make it a poor fit for long-running or latency-sensitive work.</li>
-                            <li>Each invocation is stateless, so correlating multiple events still needs an external store.</li>
-                            <li>Memory and timeout settings need real tuning to control cost.</li>
+                        <div class="comp-card highlight" style="height: 100%; justify-content: center;">
+                            <ul class="comp-list">
+                                <li><strong>Serverless Compute:</strong> Scales automatically with SQS queue depth on a pay-per-invocation model.</li>
+                                <li><strong>Telemetry Normalization:</strong> Parses raw AWS event payloads into a standardized reliability data model.</li>
+                                <li><strong>Stateless Execution:</strong> Scoped to fast (&lt;15 min) processing units, storing state in DynamoDB for correlation.</li>
                             </ul>
                         </div>
                     </div>
@@ -318,26 +273,11 @@
                         <div class="svc-role-tag">Role: Workflow Orchestrator</div>
                     </div>
                     <div class="deepdive-body">
-                        <div class="dd-block dd-why">
-                            <div class="dd-label">Why it matters</div>
-                            <ul class="dd-list">
-                            <li>Coordinates a multi-step sequence with explicit error handling and retries built in.</li>
-                            <li>A visual execution history makes debugging a long-running flow far more tractable.</li>
-                            </ul>
-                        </div>
-                        <div class="dd-block">
-                            <div class="dd-label">Typical usage pattern</div>
-                            <ul class="dd-list">
-                            <li>Chains multiple steps together — e.g. gather evidence, apply rules, then hand off to the next stage.</li>
-                            <li>Each state in the workflow can call a Lambda function, wait, branch, or retry independently.</li>
-                            </ul>
-                        </div>
-                        <div class="dd-block dd-drawback">
-                            <div class="dd-label">Drawback / limitation</div>
-                            <ul class="dd-list">
-                            <li>State machine definitions (ASL/JSON) add authoring and versioning overhead compared to plain code.</li>
-                            <li>Standard workflows bill per state transition, so overly granular workflows get expensive.</li>
-                            <li>Local testing is harder than testing a single function directly.</li>
+                        <div class="comp-card highlight" style="height: 100%; justify-content: center;">
+                            <ul class="comp-list">
+                                <li><strong>Multi-Step Orchestration:</strong> Coordinates complex diagnostic sequences with native retry and error-handling rules.</li>
+                                <li><strong>Visual Debugging:</strong> Maintains explicit execution state history across multi-service analysis steps.</li>
+                                <li><strong>Deterministic State Machines:</strong> Chains Lambda invocations, wait states, and conditional branching logic.</li>
                             </ul>
                         </div>
                     </div>
@@ -361,26 +301,11 @@
                         <div class="svc-role-tag">Role: Operational State Store</div>
                     </div>
                     <div class="deepdive-body">
-                        <div class="dd-block dd-why">
-                            <div class="dd-label">Why it matters</div>
-                            <ul class="dd-list">
-                            <li>Single-digit-millisecond reads/writes with automatic scaling as load grows.</li>
-                            <li>Fits access patterns like "get the latest state for this ID," repeated constantly at scale.</li>
-                            </ul>
-                        </div>
-                        <div class="dd-block">
-                            <div class="dd-label">Typical usage pattern</div>
-                            <ul class="dd-list">
-                            <li>Stores fast-changing operational state, keyed by an ID for quick point lookups.</li>
-                            <li>Commonly paired with Lambda for reads/writes and a dashboard or API for retrieval.</li>
-                            </ul>
-                        </div>
-                        <div class="dd-block dd-drawback">
-                            <div class="dd-label">Drawback / limitation</div>
-                            <ul class="dd-list">
-                            <li>Access patterns must be designed up front — it's not built for ad-hoc analytical queries.</li>
-                            <li>A question like "top recurring causes across 90 days" doesn't fit DynamoDB well.</li>
-                            <li>Usually needs a secondary analytics store (e.g. S3 + Athena) for that kind of query.</li>
+                        <div class="comp-card highlight" style="height: 100%; justify-content: center;">
+                            <ul class="comp-list">
+                                <li><strong>High-Speed Point Lookups:</strong> Sub-10ms read/write latency for active pipeline states and incident records.</li>
+                                <li><strong>Key-Value Architecture:</strong> Efficiently tracks real-time status and telemetry metadata by pipeline ID.</li>
+                                <li><strong>Operational Indexing:</strong> Optimized for fast dashboard reads, pushing historical trend analytics to S3/Athena.</li>
                             </ul>
                         </div>
                     </div>
@@ -404,26 +329,11 @@
                         <div class="svc-role-tag">Role: Telemetry Source</div>
                     </div>
                     <div class="deepdive-body">
-                        <div class="dd-block dd-why">
-                            <div class="dd-label">Why it matters</div>
-                            <ul class="dd-list">
-                            <li>The native source of logs, metrics, and alarms for almost every AWS service.</li>
-                            <li>No additional instrumentation required to get baseline operational visibility.</li>
-                            </ul>
-                        </div>
-                        <div class="dd-block">
-                            <div class="dd-label">Typical usage pattern</div>
-                            <ul class="dd-list">
-                            <li>Services automatically emit metrics (duration, error rate) and logs to CloudWatch by default.</li>
-                            <li>Other services read from CloudWatch as raw evidence rather than duplicating instrumentation.</li>
-                            </ul>
-                        </div>
-                        <div class="dd-block dd-drawback">
-                            <div class="dd-label">Drawback / limitation</div>
-                            <ul class="dd-list">
-                            <li>CloudWatch isn't built to correlate signals across services on its own.</li>
-                            <li>Separate log groups and metric namespaces still have to be stitched together manually.</li>
-                            <li>Metric retention limits (up to 15 months at reduced resolution) constrain long-range trend analysis.</li>
+                        <div class="comp-card highlight" style="height: 100%; justify-content: center;">
+                            <ul class="comp-list">
+                                <li><strong>Native Telemetry Source:</strong> Out-of-the-box collector for AWS metrics, log groups, and service alarms.</li>
+                                <li><strong>Zero-Agent Visibility:</strong> Ingests raw execution logs and metrics without requiring custom agent setup.</li>
+                                <li><strong>Scattered Evidence:</strong> Provides baseline signals that DataPulse correlates across disparate AWS services.</li>
                             </ul>
                         </div>
                     </div>
