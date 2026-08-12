@@ -10,7 +10,6 @@ template-to-design-md.prompt.md
 AUTHORING_PROMPT copy.md
 .tools/
 decks/
-docs/
 gallery-showcase*.mp4
 mockups/
 quiver-output/
